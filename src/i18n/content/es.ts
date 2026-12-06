@@ -1221,5 +1221,13 @@ const t: Record<string, string> = {
   "ev.mem_jury_doctor.c0.o0": "Se hizo médico porque una vez alguien le creyó. Me atiende gratis.",
   "ev.mem_jury_doctor.c1": "Solo dejarme tratar",
   "ev.mem_jury_doctor.c1.o0": "Fue muy cuidadoso conmigo. Lo noté.",
+  "line.heir_start_m": "Soy {name}. Hoy enterramos a mi padre, {parent}. Ahora este diario es mío. Generación {n}.",
+  "line.heir_start_f": "Soy {name}. Hoy enterramos a mi madre, {parent}. Ahora este diario es mío. Generación {n}.",
+  "line.heir_money": "La herencia: {amount}.",
+  "line.heir_home": "La casa familiar ahora es mía.",
+  "ach.dynasty.title": "Dinastía",
+  "ach.dynasty.desc": "Llega a la tercera generación de una familia.",
+  "ach.bloodline.title": "Linaje",
+  "ach.bloodline.desc": "Llega a la quinta generación de una familia.",
 };
 export default t;

@@ -119,3 +119,25 @@ describe('endings', () => {
     expect(endingTitle('mafia.in_prison.notorious', 'uz', 'm')).toBe("Badnom jinoyat olami boshlig'i");
   });
 });
+
+describe('generations', () => {
+  it('a finished life with children can be continued as a child, with inheritance', async () => {
+    const { createLife, autoplay, heirs, createHeir, childAge } = await import('../src/engine/life');
+    let parent = null as null | ReturnType<typeof createLife>;
+    for (let seed = 1; seed < 300 && !parent; seed++) {
+      const s = autoplay(createLife({ name: 'P', gender: 'f', country: 'tr', seed }), () => 0);
+      if (heirs(s).length) parent = s;
+    }
+    expect(parent).not.toBeNull();
+    const i = heirs(parent!)[0];
+    const heir = createHeir(parent!, i, 'x', 7);
+    expect(heir.alive).toBe(true);
+    expect(heir.name).toBe(parent!.rel.children[i].name);
+    expect(heir.age).toBe(childAge(parent!, i));
+    expect(heir.gen).toBe(2);
+    expect(heir.family?.[0].name).toBe('P');
+    expect(heir.money).toBeGreaterThanOrEqual(0);
+    const grandchild = autoplay(heir, () => 0);
+    expect(grandchild.alive).toBe(false);
+  });
+});

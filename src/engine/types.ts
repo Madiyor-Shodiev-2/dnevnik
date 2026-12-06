@@ -37,6 +37,16 @@ export interface Person {
   gender: Gender;
   /** 0..100 */
   love: number;
+  /** For children: the parent's age when they were born. */
+  bornAt?: number;
+}
+
+/** One finished life in a family line. */
+export interface Ancestor {
+  name: string;
+  gender: Gender;
+  age: number;
+  ending: string;
 }
 
 export interface Relationships {
@@ -124,6 +134,10 @@ export interface LifeState {
   pending: string[];
   seen: Record<string, number>;
   death: { cause: DeathCause; age: number } | null;
+  /** Family line: 1 = first life, 2 = playing as a child of a finished life... */
+  gen?: number;
+  /** Earlier lives of this family, oldest first. */
+  family?: Ancestor[];
   /** Achievements unlocked during this life (ids). */
   unlocked: string[];
 }

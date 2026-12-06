@@ -1221,5 +1221,13 @@ const t: Record<string, string> = {
   "ev.mem_jury_doctor.c0.o0": "Bir zamanlar biri ona inandığı için doktor olmuş. Beni ücretsiz tedavi ediyor.",
   "ev.mem_jury_doctor.c1": "Sadece tedavi olmak",
   "ev.mem_jury_doctor.c1.o0": "Bana karşı çok özenliydi. Hissettim.",
+  "line.heir_start_m": "Ben {name}. Bugün babamı, {parent}, toprağa verdik. Artık bu günlük benim. {n}. kuşak.",
+  "line.heir_start_f": "Ben {name}. Bugün annemi, {parent}, toprağa verdik. Artık bu günlük benim. {n}. kuşak.",
+  "line.heir_money": "Miras: {amount}.",
+  "line.heir_home": "Aile evi artık benim.",
+  "ach.dynasty.title": "Hanedan",
+  "ach.dynasty.desc": "Bir ailenin üçüncü kuşağına ulaş.",
+  "ach.bloodline.title": "Soy",
+  "ach.bloodline.desc": "Bir ailenin beşinci kuşağına ulaş.",
 };
 export default t;

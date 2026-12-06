@@ -57,6 +57,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   a('repeat_offender', '🔁', l('Repeat offender', 'Рецидивист', 'Qayta jinoyatchi'), l('Be convicted three times.', 'Получите три судимости.', 'Uch marta sudlaning.'), { life: (s) => s.prison.convictions >= 3 }),
   a('escape', '🏃', l('The great escape', 'Побег', 'Qochish'), l('Escape from prison.', 'Сбегите из тюрьмы.', 'Qamoqdan qoching.'), { life: (s) => !!s.flags.escaped }),
   a('ex_con_success', '🦋', l('Second chance', 'Второй шанс', 'Ikkinchi imkoniyat'), l('Get a legal job after prison.', 'Найдите законную работу после тюрьмы.', 'Qamoqdan keyin qonuniy ishga kiring.'), { life: (s) => !!s.flags.ex_con && !!s.career && !['thief', 'mafia', 'homeless'].includes(s.career) }),
+  a('dynasty', '🌳', l('Dynasty', 'Династия', 'Sulola'), l('Reach the third generation of a family.', 'Дойдите до третьего поколения семьи.', 'Oilaning uchinchi avlodiga yeting.'), { life: (s) => (s.gen ?? 1) >= 3 }),
+  a('bloodline', '🏰', l('Bloodline', 'Родословная', 'Shajara'), l('Reach the fifth generation of a family.', 'Дойдите до пятого поколения семьи.', 'Oilaning beshinchi avlodiga yeting.'), { life: (s) => (s.gen ?? 1) >= 5 }),
   a('mafia', '🎩', l('The boss', 'Босс', 'Xo\'jayin'), l('Become a crime boss.', 'Станьте криминальным авторитетом.', 'Jinoyat olami boshlig\'i bo\'ling.'), { life: (s) => s.career === 'mafia' }),
   a('president', '🏛️', l('Mr. or Madam President', 'Президент', 'Prezident'), l('Become president.', 'Станьте президентом.', 'Prezident bo\'ling.'), { life: (s) => !!s.flags.president }),
   a('saint', '😇', l('Pure heart', 'Чистое сердце', 'Pok qalb'), l('Reach 95 morality.', 'Достигните морали 95.', '95 axloqqa erishing.'), { life: (s) => s.stats.morality >= 95 }),

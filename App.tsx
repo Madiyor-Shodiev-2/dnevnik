@@ -7,7 +7,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { ACHIEVEMENT_MAP, emptyProfile, Profile } from './src/engine/achievements';
 import type { EndingResult } from './src/engine/endings';
 import { makeChoice, nextYear, settle, StepResult } from './src/engine/game';
-import { applyForJob, createLife, quitJob } from './src/engine/life';
+import { applyForJob, createHeir, createLife, quitJob } from './src/engine/life';
 import type { CountryId, Gender, LifeState } from './src/engine/types';
 import { txt } from './src/i18n/lang';
 import type { Lang } from './src/i18n/lang';
@@ -91,6 +91,14 @@ export default function App() {
     setScreen('diary');
   };
 
+  const continueAsHeir = (child: number) => {
+    if (!life || !end) return;
+    const s = createHeir(life, child, end.ending.id);
+    setEnd(null);
+    apply(settle(s, profile));
+    setScreen('diary');
+  };
+
   const askNew = () => {
     if (!life?.alive) return setScreen('new');
     const t = ui(lang);
@@ -138,7 +146,7 @@ export default function App() {
             />
           )}
           {screen === 'ending' && life && end && (
-            <EndingScreen life={life} {...end} onRead={() => setScreen('diary')} onAgain={() => setScreen('new')} onMenu={() => setScreen('menu')} />
+            <EndingScreen life={life} {...end} onRead={() => setScreen('diary')} onAgain={() => setScreen('new')} onMenu={() => setScreen('menu')} onHeir={continueAsHeir} />
           )}
           {screen === 'book' && <BookScreen profile={profile} onBack={() => setScreen('menu')} />}
           {screen === 'ach' && <AchievementsScreen profile={profile} onBack={() => setScreen('menu')} />}

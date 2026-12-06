@@ -1,16 +1,30 @@
-import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import * as Sharing from 'expo-sharing';
+import React, { useRef } from 'react';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { captureRef } from 'react-native-view-shot';
 import { ACHIEVEMENT_MAP } from '../../engine/achievements';
 import { EndingResult, endingEpilogue, endingSubtitle, endingTitle } from '../../engine/endings';
+import { childAge, heirs } from '../../engine/life';
 import type { LifeState } from '../../engine/types';
 import { txt } from '../../i18n/lang';
 import { FadeIn, PaperButton } from '../components';
+import { CardRef, ShareCard } from '../ShareCard';
 import { useT } from '../i18n';
 import { C, hand, serif } from '../theme';
 
-export function EndingScreen(p: { life: LifeState; ending: EndingResult; newEndings: string[]; newAchievements: string[]; onRead: () => void; onAgain: () => void; onMenu: () => void }) {
+export function EndingScreen(p: { life: LifeState; ending: EndingResult; newEndings: string[]; newAchievements: string[]; onRead: () => void; onAgain: () => void; onMenu: () => void; onHeir: (child: number) => void }) {
   const { t, lang } = useT();
   const { life, ending } = p;
+  const card = useRef<CardRef>(null);
+  const canShare = Platform.OS !== 'web';
+  const share = async () => {
+    try {
+      const uri = await captureRef(card, { format: 'png', quality: 1, width: 1080, height: 1920 });
+      if (await Sharing.isAvailableAsync()) await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: t('share') });
+    } catch {
+      // Sharing was cancelled or is not available: nothing to do.
+    }
+  };
   return (
     <ScrollView contentContainerStyle={st.wrap}>
       <FadeIn>
@@ -38,8 +52,21 @@ export function EndingScreen(p: { life: LifeState; ending: EndingResult; newEndi
           ))}
         </FadeIn>
       )}
+      {(life.family?.length ?? 0) > 0 && (
+        <FadeIn delay={1450} style={st.card}>
+          <Text style={st.sub}>🌳 {t('familyTree')}</Text>
+          <Text style={st.tree}>{[...life.family!, { name: life.name, age: life.death?.age ?? life.age }].map((a) => `${a.name} · ${a.age}`).join('  →  ')}</Text>
+        </FadeIn>
+      )}
+      <FadeIn delay={1500} style={st.cardWrap}>
+        <ShareCard ref={card} life={life} ending={ending} lang={lang} />
+      </FadeIn>
       <FadeIn delay={1600} style={{ width: '100%', marginTop: 12 }}>
-        <PaperButton label={t('live')} onPress={p.onAgain} />
+        {canShare && <PaperButton label={`📤  ${t('share')}`} onPress={share} />}
+        {heirs(life).slice(0, 3).map((i) => (
+          <PaperButton key={i} kind="ghost" label={`🌳  ${t('continueAs', { name: `${life.rel.children[i].name} (${childAge(life, i)})` })}`} onPress={() => p.onHeir(i)} />
+        ))}
+        <PaperButton kind={canShare ? 'ghost' : 'primary'} label={t('live')} onPress={p.onAgain} />
         <PaperButton kind="ghost" label={t('readDiary')} onPress={p.onRead} />
         <PaperButton kind="ghost" label={t('back')} onPress={p.onMenu} />
       </FadeIn>
@@ -56,5 +83,7 @@ const st = StyleSheet.create({
   title: { fontFamily: hand, fontSize: 26, color: C.accent },
   sub: { fontFamily: serif, fontSize: 15, color: C.inkSoft, marginTop: 4 },
   epi: { fontFamily: hand, fontSize: 17, color: C.ink, marginTop: 12, lineHeight: 25 },
+  cardWrap: { marginTop: 10, shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
+  tree: { fontFamily: hand, fontSize: 17, color: C.ink, marginTop: 8, lineHeight: 25 },
   ach: { fontFamily: serif, fontSize: 16, color: C.ink, marginTop: 6 },
 });

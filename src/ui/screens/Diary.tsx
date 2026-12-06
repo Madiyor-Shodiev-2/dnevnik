@@ -71,6 +71,7 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onJobs, onMen
               ⭐ {t('fame')}: {life.fame}
               {life.rel.partner ? `   ❤️ ${life.rel.married ? t('married') : t('partner')}: ${life.rel.partner.name}` : ''}
               {life.rel.children.length ? `   👶 ${t('children')}: ${life.rel.children.length}` : ''}
+              {(life.gen ?? 1) > 1 ? `   🌳 ${t('generation', { n: life.gen! })}` : ''}
             </Text>
           </View>
         )}

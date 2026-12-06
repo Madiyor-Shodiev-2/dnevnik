@@ -255,7 +255,7 @@ export function applyEffect(s: LifeState, fx: Effect | undefined, rng: Rng) {
     }
   }
   if (fx.love && s.rel.partner) s.rel.partner.love = clamp(s.rel.partner.love + fx.love);
-  if (fx.child) s.rel.children.push(newPerson(s, rng, rng.chance(0.5) ? 'm' : 'f'));
+  if (fx.child) s.rel.children.push({ ...newPerson(s, rng, rng.chance(0.5) ? 'm' : 'f'), bornAt: s.age });
   if (fx.parentDies && s.rel.parentsAlive > 0) s.rel.parentsAlive -= 1;
   if (fx.jail) sendToPrison(s, typeof fx.jail === 'function' ? fx.jail(s) : fx.jail, rng);
   if (fx.release && inPrison(s)) releaseFromPrison(s);
@@ -449,6 +449,51 @@ export function choose(s0: LifeState, choiceIndex: number): LifeState {
     const e = EVENT_MAP[id];
     return e && (e.prison === 'any' || !!e.prison === inPrison(s));
   });
+  s.seed = rng.seed;
+  return s;
+}
+
+/* ---------------- generations ---------------- */
+
+/** How old a child of a finished life is now. */
+export function childAge(parent: LifeState, i: number): number {
+  const c = parent.rel.children[i];
+  const at = parent.death?.age ?? parent.age;
+  return Math.max(0, at - (c?.bornAt ?? Math.max(0, at - 25)));
+}
+
+/** Children who can carry the diary on (alive and not too old). */
+export function heirs(parent: LifeState): number[] {
+  if (parent.alive) return [];
+  return parent.rel.children.map((_, i) => i).filter((i) => childAge(parent, i) <= 80);
+}
+
+/** Continue the family: a new life as the parent's child, at the child's current age, with an inheritance. */
+export function createHeir(parent: LifeState, childIndex: number, endingId: string, seed?: number): LifeState {
+  const child = parent.rel.children[childIndex];
+  if (!child || parent.alive) throw new Error('No heir to continue with');
+  const s = createLife({ name: child.name, gender: child.gender, country: parent.country, seed });
+  const rng = new Rng(s.seed);
+  const age = childAge(parent, childIndex);
+  s.age = age;
+  s.t = age * 12;
+  s.diary = [{ age, entries: [] }];
+  s.stats.smarts = clamp(Math.round((s.stats.smarts + parent.stats.smarts) / 2));
+  s.stats.looks = clamp(Math.round((s.stats.looks + parent.stats.looks) / 2));
+  s.rel.parentsAlive = parent.rel.partner && parent.rel.married ? 1 : 0;
+  s.rel.children = [];
+  if (age >= 7) s.education = 'school';
+  if (age >= 18) s.flags.left_home = 1;
+  s.inv = Inv.emptyInventory();
+  applyEffect(s, { wear: ['tshirt', age >= 6 ? 'jeans' : 'shorts'], give: ['photo'] }, rng);
+  const share = Math.max(0, Math.floor(parent.money / Math.max(1, parent.rel.children.length)));
+  s.money = share;
+  s.hasHome = parent.hasHome;
+  s.gen = (parent.gen ?? 1) + 1;
+  s.family = [...(parent.family ?? []), { name: parent.name, gender: parent.gender, age: parent.death?.age ?? parent.age, ending: endingId }];
+  line(s, parent.gender === 'f' ? 'heir_start_f' : 'heir_start_m', { name: s.name, parent: parent.name, n: s.gen });
+  if (share > 0) line(s, 'heir_money', { amount: share });
+  if (s.hasHome) line(s, 'heir_home');
   s.seed = rng.seed;
   return s;
 }

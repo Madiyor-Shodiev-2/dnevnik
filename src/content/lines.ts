@@ -73,6 +73,18 @@ export const LINES: Record<string, GL> = {
   job_got: g('I got a job: {job}.', 'Меня взяли на работу: {job}.', 'Ishga qabul qilindim: {job}.'),
   job_rejected: g('Applied for a job ({job}). They said no.', 'Пытался устроиться ({job}). Отказали.', 'Ishga kirishga urindim ({job}). Rad etishdi.', 'Пыталась устроиться ({job}). Отказали.'),
   job_quit: g('I quit my job ({job}). Freedom, and no salary.', 'Я уволился ({job}). Свобода и никакой зарплаты.', "Ishdan ketdim ({job}). Erkinlik, lekin maosh yo'q.", 'Я уволилась ({job}). Свобода и никакой зарплаты.'),
+  heir_start_m: g(
+    'I am {name}. Today we buried my father, {parent}. Now this diary is mine. Generation {n}.',
+    'Я — {name}. Сегодня мы похоронили отца, {parent}. Теперь этот дневник мой. Поколение {n}.',
+    "Men — {name}. Bugun otamni — {parent} — dafn etdik. Endi bu kundalik meniki. {n}-avlod.",
+  ),
+  heir_start_f: g(
+    'I am {name}. Today we buried my mother, {parent}. Now this diary is mine. Generation {n}.',
+    'Я — {name}. Сегодня мы похоронили маму, {parent}. Теперь этот дневник мой. Поколение {n}.',
+    "Men — {name}. Bugun onamni — {parent} — dafn etdik. Endi bu kundalik meniki. {n}-avlod.",
+  ),
+  heir_money: g('The inheritance: {amount}.', 'Наследство: {amount}.', 'Meros: {amount}.'),
+  heir_home: g('The family home is mine now.', 'Теперь семейный дом мой.', 'Endi oilaviy uy meniki.'),
   // death lines (last page)
   death_old_age: g('I fell asleep and did not wake up.', 'Я уснул и не проснулся.', 'Uxladim va boshqa uyg\'onmadim.', 'Я уснула и не проснулась.'),
   death_illness: g('The illness won in the end.', 'Болезнь в конце концов победила.', 'Oxir-oqibat kasallik g\'olib chiqdi.'),

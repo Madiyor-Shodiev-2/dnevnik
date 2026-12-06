@@ -140,6 +140,10 @@ export interface LifeState {
   family?: Ancestor[];
   /** Achievements unlocked during this life (ids). */
   unlocked: string[];
+  /** Innate traits (see traits.ts). */
+  traits?: string[];
+  /** Set for the daily life: its date key, e.g. "2026-12-06". */
+  daily?: string;
 }
 
 /* ---------- Content ---------- */

@@ -1229,5 +1229,9 @@ const t: Record<string, string> = {
   "ach.dynasty.desc": "Chegue à terceira geração de uma família.",
   "ach.bloodline.title": "Linhagem",
   "ach.bloodline.desc": "Chegue à quinta geração de uma família.",
+  "ach.daily_win.title": "Meta do dia",
+  "ach.daily_win.desc": "Cumpra a meta de uma vida do dia.",
+  "ach.daily_streak.title": "Uma semana em chamas",
+  "ach.daily_streak.desc": "Cumpra a meta do dia 7 dias seguidos.",
 };
 export default t;

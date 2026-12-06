@@ -7,7 +7,8 @@ import { endingSubtitle, endingTitle, type EndingResult } from '../engine/ending
 import type { DiaryEntry, LifeState } from '../engine/types';
 import { txt, type Lang } from '../i18n/lang';
 import { ui } from '../i18n/ui';
-import { renderEntry } from './i18n';
+import { dailySetup } from '../engine/daily';
+import { goalText, renderEntry } from './i18n';
 import { C, hand, serif } from './theme';
 
 /** The 3 biggest moments of a life: choices that changed the most, plus memories. */
@@ -35,6 +36,7 @@ export type CardRef = React.ComponentRef<typeof View>;
 
 export const ShareCard = forwardRef<CardRef, { life: LifeState; ending: EndingResult; lang: Lang }>(function ShareCard({ life, ending, lang }, ref) {
   const t = ui(lang);
+  const goal = life.daily ? dailySetup(life.daily).goal : null;
   const def = COUNTRY_DEFS[life.country];
   const career = life.career ?? life.lastCareer;
   const prisonYears = Math.round(life.prison.totalMonths / 12);
@@ -53,8 +55,13 @@ export const ShareCard = forwardRef<CardRef, { life: LifeState; ending: EndingRe
       <View style={st.rule} />
       <Text style={st.title}>{endingTitle(ending.id, lang, life.gender)}</Text>
       <Text style={st.sub}>{endingSubtitle(ending.id, lang, life.gender, life.death?.age)}</Text>
+      {goal && (
+        <Text style={[st.sub, { color: goal.check(life) ? C.green : C.red, marginTop: 8 }]}>
+          📅 {goalText(goal, lang, life.gender, life.country)} {goal.check(life) ? '✓' : '✗'}
+        </Text>
+      )}
       <Text style={st.head}>{t.moments}</Text>
-      {lifeMoments(life, lang).map((m, i) => (
+      {lifeMoments(life, lang, goal ? 4 : 5).map((m, i) => (
         <Text key={i} style={st.moment} numberOfLines={3}>
           <Text style={st.age}>{m.age}  </Text>
           {m.text}

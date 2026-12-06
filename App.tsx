@@ -6,6 +6,7 @@ import { ActivityIndicator, Alert, Animated, Platform, StyleSheet, Text, View } 
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { ACHIEVEMENT_MAP, emptyProfile, Profile } from './src/engine/achievements';
 import type { EndingResult } from './src/engine/endings';
+import { dailySetup } from './src/engine/daily';
 import { makeChoice, nextYear, settle, StepResult } from './src/engine/game';
 import { applyForJob, createHeir, createLife, quitJob } from './src/engine/life';
 import type { CountryId, Gender, LifeState } from './src/engine/types';
@@ -91,6 +92,22 @@ export default function App() {
     setScreen('diary');
   };
 
+  const startDaily = () => {
+    const go = () => {
+      const d = dailySetup();
+      const s = createLife({ name: '', gender: d.gender, country: d.country, seed: d.seed, daily: d.key });
+      setEnd(null);
+      apply(settle(s, profile));
+      setScreen('diary');
+    };
+    if (!life?.alive) return go();
+    const t = ui(lang);
+    Alert.alert(t.abandon, '', [
+      { text: t.cancel, style: 'cancel' },
+      { text: t.abandonYes, style: 'destructive', onPress: go },
+    ]);
+  };
+
   const continueAsHeir = (child: number) => {
     if (!life || !end) return;
     const s = createHeir(life, child, end.ending.id);
@@ -121,7 +138,7 @@ export default function App() {
         <SafeAreaView style={st.root}>
           <StatusBar style="dark" />
           {screen === 'menu' && (
-            <MenuScreen hasLife={!!life?.alive} profile={profile} onContinue={() => setScreen('diary')} onNew={askNew} onBook={() => setScreen('book')} onAch={() => setScreen('ach')} onLang={() => setScreen('lang')} />
+            <MenuScreen hasLife={!!life?.alive} profile={profile} onContinue={() => setScreen('diary')} onNew={askNew} onBook={() => setScreen('book')} onAch={() => setScreen('ach')} onLang={() => setScreen('lang')} onDaily={startDaily} />
           )}
           {screen === 'new' && <NewLifeScreen onBack={() => setScreen('menu')} onStart={start} />}
           {screen === 'diary' && life && (

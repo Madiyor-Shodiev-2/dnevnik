@@ -1,4 +1,5 @@
 import { checkLifeAchievements, checkMetaAchievements, Profile } from './achievements';
+import { dailySetup } from './daily';
 import { computeEnding, EndingResult } from './endings';
 import { advanceYear, choose } from './life';
 import type { LifeState } from './types';
@@ -28,6 +29,10 @@ export function settle(state: LifeState, profile: Profile): StepResult {
         p.endings[id] = { age: r.state.age, name: r.state.name, at: Date.now() };
         newEndings.push(id);
       }
+    }
+    if (r.state.daily) {
+      const won = dailySetup(r.state.daily).goal.check(r.state) ? 1 : 0;
+      p.daily = { ...p.daily, [r.state.daily]: Math.max(won, p.daily?.[r.state.daily] ?? 0) };
     }
     const m = checkMetaAchievements(p);
     p = m.profile;

@@ -9,7 +9,8 @@ import { LifeState, STAT_KEYS } from '../../engine/types';
 import { fmt } from '../../i18n/lang';
 import { FadeIn, Header, PaperButton, StatBar } from '../components';
 import { monthName } from '../../i18n/ui';
-import { itemName, renderEntry, useT, yearsText } from '../i18n';
+import { dailySetup } from '../../engine/daily';
+import { goalText, itemName, renderEntry, traitDesc, traitName, useT, yearsText } from '../i18n';
 import { C, hand, serif } from '../theme';
 
 interface Props {
@@ -24,7 +25,8 @@ interface Props {
 export function DiaryScreen({ life, onChoose, onNext, onInventory, onJobs, onMenu }: Props) {
   const { t, lang } = useT();
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const [showStats, setShowStats] = useState(false);
+  const [showStats, setShowStats] = useState(life.age === 0);
+  const goal = life.daily ? dailySetup(life.daily).goal : null;
   const ev = currentEvent(life);
   const pages = life.diary.slice(-12);
   const cap = capacity(life.inv);
@@ -62,6 +64,7 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onJobs, onMen
           <Text style={st.meta}>💼 {job}</Text>
           <Text style={st.meta}>{showStats ? '▴' : '▾'}</Text>
         </View>
+        {goal && <Text style={[st.meta, { marginTop: 4 }]}>🎯 {t('dailyGoal', { goal: goalText(goal, lang, life.gender, life.country) })}</Text>}
         {showStats && (
           <View style={{ marginTop: 8 }}>
             {STAT_KEYS.map((k) => (
@@ -73,6 +76,16 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onJobs, onMen
               {life.rel.children.length ? `   👶 ${t('children')}: ${life.rel.children.length}` : ''}
               {(life.gen ?? 1) > 1 ? `   🌳 ${t('generation', { n: life.gen! })}` : ''}
             </Text>
+            {!!life.traits?.length && (
+              <View style={{ marginTop: 6 }}>
+                <Text style={st.meta}>{t('bornWith')}:</Text>
+                {life.traits.map((id) => (
+                  <Text key={id} style={st.meta}>
+                    {traitName(id, lang, life.gender)} <Text style={{ fontStyle: 'italic' }}>— {traitDesc(id, lang, life.gender)}</Text>
+                  </Text>
+                ))}
+              </View>
+            )}
           </View>
         )}
       </Pressable>

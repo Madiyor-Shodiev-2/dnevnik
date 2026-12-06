@@ -8,8 +8,9 @@ import { childAge, heirs } from '../../engine/life';
 import type { LifeState } from '../../engine/types';
 import { txt } from '../../i18n/lang';
 import { FadeIn, PaperButton } from '../components';
+import { dailySetup } from '../../engine/daily';
 import { CardRef, ShareCard } from '../ShareCard';
-import { useT } from '../i18n';
+import { goalText, useT } from '../i18n';
 import { C, hand, serif } from '../theme';
 
 export function EndingScreen(p: { life: LifeState; ending: EndingResult; newEndings: string[]; newAchievements: string[]; onRead: () => void; onAgain: () => void; onMenu: () => void; onHeir: (child: number) => void }) {
@@ -17,6 +18,8 @@ export function EndingScreen(p: { life: LifeState; ending: EndingResult; newEndi
   const { life, ending } = p;
   const card = useRef<CardRef>(null);
   const canShare = Platform.OS !== 'web';
+  const goal = life.daily ? dailySetup(life.daily).goal : null;
+  const won = !!goal?.check(life);
   const share = async () => {
     try {
       const uri = await captureRef(card, { format: 'png', quality: 1, width: 1080, height: 1920 });
@@ -37,6 +40,13 @@ export function EndingScreen(p: { life: LifeState; ending: EndingResult; newEndi
         <Text style={st.sub}>{endingSubtitle(ending.id, lang, life.gender, life.death?.age)}</Text>
         <Text style={st.epi}>{endingEpilogue(ending, life, lang)}</Text>
       </FadeIn>
+      {goal && (
+        <FadeIn delay={800} style={{ ...st.card, borderColor: won ? C.green : C.red }}>
+          <Text style={st.sub}>📅 {t('daily')} · {life.daily}</Text>
+          <Text style={st.ach}>{goalText(goal, lang, life.gender, life.country)}</Text>
+          <Text style={[st.title, { color: won ? C.green : C.red, fontSize: 22 }]}>{won ? `✓ ${t('dailyDone')}` : `✗ ${t('dailyFail')}`}</Text>
+        </FadeIn>
+      )}
       {ending.specials.map((id, i) => (
         <FadeIn key={id} delay={1000 + i * 200} style={{ ...st.card, borderColor: C.gold }}>
           {p.newEndings.includes(id) && <Text style={st.badge}>✦ {t('newEnding')}</Text>}

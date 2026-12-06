@@ -5,6 +5,7 @@ import { EVENT_MAP, EVENTS } from '../content/events';
 import { JOBS } from '../content/jobs';
 import * as Inv from './inventory';
 import { Rng } from './rng';
+import { hasTrait, rollTraits, TRAIT_MAP } from './traits';
 import type { Choice, CountryId, DeathCause, Effect, Gender, GameEvent, DiaryEntry, Delta, LifeState, Outcome, PathId, StatKey } from './types';
 
 export const MAX_AGE = 100;
@@ -41,6 +42,9 @@ export interface NewLifeOptions {
   gender: Gender;
   country: CountryId;
   seed?: number;
+  /** A trait passed down from a parent. */
+  inherit?: string;
+  daily?: string;
 }
 
 export function createLife(o: NewLifeOptions): LifeState {
@@ -78,6 +82,9 @@ export function createLife(o: NewLifeOptions): LifeState {
     death: null,
     unlocked: [],
   };
+  s.traits = rollTraits(rng, o.inherit);
+  for (const id of s.traits) for (const [k, v] of Object.entries(TRAIT_MAP[id].stats ?? {})) s.stats[k as StatKey] = clamp(s.stats[k as StatKey] + v);
+  if (o.daily) s.daily = o.daily;
   s.flags.rich_family = rng.chance(0.15) ? 1 : 0;
   s.flags.poor_family = !s.flags.rich_family && rng.chance(0.3) ? 1 : 0;
   line(s, 'born', { name: s.name });
@@ -280,7 +287,8 @@ export function mortality(s: LifeState): number {
   const base = s.age < 5 ? 0.0015 : 0.0004 * Math.exp(0.09 * (s.age - 30));
   const h = s.stats.health;
   const factor = h >= 50 ? 1 - (h - 50) / 100 : 1 + (50 - h) / 10;
-  return Math.min(0.95, base * factor);
+  const t = (hasTrait(s, 'sickly') ? 1.4 : 1) * (hasTrait(s, 'lucky') ? 0.85 : 1);
+  return Math.min(0.95, base * factor * t);
 }
 
 function naturalCause(s: LifeState, rng: Rng): DeathCause {
@@ -310,7 +318,8 @@ function monthOfLife(s: LifeState, rng: Rng) {
   if (!inPrison(s)) {
     if (s.career) s.money += Math.round(salaryOf(s.career, s.careerLevel) / 12);
     else if (flag(s, 'retired')) s.money += 1000;
-    if (s.age >= 18 && flag(s, 'left_home')) s.money -= Math.round((9000 + 3000 * s.rel.children.length - (s.hasHome ? 0 : 6000)) / 12);
+    const spend = hasTrait(s, 'thrifty') ? 0.8 : hasTrait(s, 'spender') ? 1.25 : 1;
+    if (s.age >= 18 && flag(s, 'left_home')) s.money -= Math.round((spend * (9000 + 3000 * s.rel.children.length - (s.hasHome ? 0 : 6000))) / 12);
     if (s.money < -60000 && s.hasHome) {
       s.hasHome = false;
       line(s, 'bankrupt');
@@ -328,14 +337,15 @@ function birthday(s: LifeState, rng: Rng) {
   s.age += 1;
   page(s);
   // Body and mind drift with age and habits.
-  if (s.age >= 50) s.stats.health = clamp(s.stats.health - rng.int(0, 2) - (s.age > 70 ? 1 : 0));
+  if (s.age >= 50 && !(hasTrait(s, 'strong') && rng.chance(0.5))) s.stats.health = clamp(s.stats.health - rng.int(0, 2) - (s.age > 70 ? 1 : 0));
   else if (s.stats.health < 75) s.stats.health = clamp(s.stats.health + 2);
-  if (s.age >= 40 && rng.chance(0.3)) s.stats.looks = clamp(s.stats.looks - 1);
+  if (s.age >= 40 && rng.chance(hasTrait(s, 'beauty') ? 0.15 : 0.3)) s.stats.looks = clamp(s.stats.looks - 1);
   if (flag(s, 'smoker')) s.stats.health = clamp(s.stats.health - 1);
   if (flag(s, 'drinker')) s.stats.health = clamp(s.stats.health - 1);
   if (flag(s, 'addict')) s.stats.health = clamp(s.stats.health - 3);
-  if (s.age <= 18 && rng.chance(0.5)) s.stats.smarts = clamp(s.stats.smarts + 1);
-  s.stats.happiness = clamp(s.stats.happiness + Math.sign(55 - s.stats.happiness));
+  if (s.age <= (hasTrait(s, 'genius') ? 25 : 18) && rng.chance(0.5)) s.stats.smarts = clamp(s.stats.smarts + 1);
+  const mood = hasTrait(s, 'cheerful') ? 70 : hasTrait(s, 'gloomy') ? 40 : 55;
+  s.stats.happiness = clamp(s.stats.happiness + Math.sign(mood - s.stats.happiness));
 
   if (inPrison(s)) {
     s.stats.happiness = clamp(s.stats.happiness - 3);
@@ -345,7 +355,7 @@ function birthday(s: LifeState, rng: Rng) {
     s.careerYears += 1;
     s.stats.happiness = clamp(s.stats.happiness - Math.floor(def.stress / 2));
     if (s.careerYears % 5 === 0) line(s, 'salary', { amount: salaryOf(s.career, s.careerLevel) });
-    if (def.illegal && rng.chance(0.07 + s.careerLevel * 0.01)) {
+    if (def.illegal && rng.chance((0.07 + s.careerLevel * 0.01) * (hasTrait(s, 'lucky') ? 0.5 : 1))) {
       line(s, 'arrested_career');
       sendToPrison(s, rng.int(2, 8), rng);
     } else if (s.age >= 65 && s.career !== 'mafia' && rng.chance(0.4)) {
@@ -365,7 +375,7 @@ function birthday(s: LifeState, rng: Rng) {
   // Love fades or grows.
   const p = s.rel.partner;
   if (p) {
-    p.love = clamp(p.love + rng.int(-4, 3) + (s.stats.happiness > 60 ? 1 : 0));
+    p.love = clamp(p.love + rng.int(-4, 3) + (s.stats.happiness > 60 ? 1 : 0) + (hasTrait(s, 'charmer') ? 1 : 0));
     if (p.love < 15 && !inPrison(s)) {
       line(s, 'partner_left', { partner: p.name });
       applyEffect(s, { partner: s.rel.married ? 'divorce' : 'leave', stats: { happiness: -10 } }, rng);
@@ -472,7 +482,9 @@ export function heirs(parent: LifeState): number[] {
 export function createHeir(parent: LifeState, childIndex: number, endingId: string, seed?: number): LifeState {
   const child = parent.rel.children[childIndex];
   if (!child || parent.alive) throw new Error('No heir to continue with');
-  const s = createLife({ name: child.name, gender: child.gender, country: parent.country, seed });
+  const pass = parent.traits?.length ? new Rng((parent.seed ^ (childIndex * 0x9e3779b1)) >>> 0) : null;
+  const inherit = pass && pass.chance(0.5) ? pass.pick(parent.traits!) : undefined;
+  const s = createLife({ name: child.name, gender: child.gender, country: parent.country, seed, inherit });
   const rng = new Rng(s.seed);
   const age = childAge(parent, childIndex);
   s.age = age;

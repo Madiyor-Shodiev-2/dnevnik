@@ -141,3 +141,50 @@ describe('generations', () => {
     expect(grandchild.alive).toBe(false);
   });
 });
+
+describe('daily life and traits', () => {
+  it('gives everyone the same life on the same day', async () => {
+    const { dailySetup, dailyStreak, dailyKey } = await import('../src/engine/daily');
+    const { createLife, autoplay } = await import('../src/engine/life');
+    const a = dailySetup('2026-12-06');
+    expect(dailySetup('2026-12-06')).toEqual(a);
+    expect(dailySetup('2026-12-07').seed).not.toBe(a.seed);
+    const play = () => autoplay(createLife({ name: '', gender: a.gender, country: a.country, seed: a.seed, daily: a.key }), (n) => n - 1);
+    const x = play();
+    const y = play();
+    expect(x.name).toBe(y.name);
+    expect(x.age).toBe(y.age);
+    expect(x.money).toBe(y.money);
+    expect(x.traits).toEqual(y.traits);
+    expect(x.daily).toBe('2026-12-06');
+    const today = new Date(2026, 11, 6);
+    expect(dailyStreak({ '2026-12-04': 1, '2026-12-05': 1, '2026-12-06': 1 }, today)).toBe(3);
+    expect(dailyStreak({ '2026-12-04': 1, '2026-12-05': 1 }, today)).toBe(2);
+    expect(dailyStreak({ '2026-12-04': 1, '2026-12-06': 0 }, today)).toBe(0);
+    expect(dailyKey(today)).toBe('2026-12-06');
+  });
+
+  it('records the daily result in the profile', async () => {
+    const { dailySetup } = await import('../src/engine/daily');
+    const { createLife, autoplay } = await import('../src/engine/life');
+    const { settle } = await import('../src/engine/game');
+    const { emptyProfile } = await import('../src/engine/achievements');
+    const d = dailySetup('2026-12-06');
+    const s = autoplay(createLife({ name: '', gender: d.gender, country: d.country, seed: d.seed, daily: d.key }));
+    const r = settle(s, emptyProfile());
+    expect(r.profile.daily?.['2026-12-06']).toBe(d.goal.check(r.state) ? 1 : 0);
+  });
+
+  it('gives every life two traits that fit together', async () => {
+    const { createLife } = await import('../src/engine/life');
+    const { TRAIT_MAP } = await import('../src/engine/traits');
+    for (let seed = 1; seed < 300; seed++) {
+      const s = createLife({ name: 'T', gender: 'm', country: 'us', seed });
+      expect(s.traits).toHaveLength(2);
+      const [a, b] = s.traits!;
+      expect(a).not.toBe(b);
+      expect(TRAIT_MAP[a].not ?? []).not.toContain(b);
+    }
+    expect(createLife({ name: 'T', gender: 'm', country: 'us', seed: 5, inherit: 'lucky' }).traits![0]).toBe('lucky');
+  });
+});

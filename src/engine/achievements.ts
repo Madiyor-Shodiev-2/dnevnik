@@ -1,3 +1,4 @@
+import { dailyStreak } from './daily';
 import type { L } from '../i18n/lang';
 import type { LifeState } from './types';
 import { capacity } from './inventory';
@@ -9,6 +10,8 @@ export interface Profile {
   /** endingId -> { age, name, at } of the first life that reached it */
   endings: Record<string, { age: number; name: string; at: number }>;
   achievements: Record<string, number>;
+  /** Daily life results by date key: 1 = goal reached, 0 = tried and missed. */
+  daily?: Record<string, number>;
 }
 
 export function emptyProfile(): Profile {
@@ -57,6 +60,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   a('repeat_offender', '🔁', l('Repeat offender', 'Рецидивист', 'Qayta jinoyatchi'), l('Be convicted three times.', 'Получите три судимости.', 'Uch marta sudlaning.'), { life: (s) => s.prison.convictions >= 3 }),
   a('escape', '🏃', l('The great escape', 'Побег', 'Qochish'), l('Escape from prison.', 'Сбегите из тюрьмы.', 'Qamoqdan qoching.'), { life: (s) => !!s.flags.escaped }),
   a('ex_con_success', '🦋', l('Second chance', 'Второй шанс', 'Ikkinchi imkoniyat'), l('Get a legal job after prison.', 'Найдите законную работу после тюрьмы.', 'Qamoqdan keyin qonuniy ishga kiring.'), { life: (s) => !!s.flags.ex_con && !!s.career && !['thief', 'mafia', 'homeless'].includes(s.career) }),
+  a('daily_win', '📅', l('Goal of the day', 'Цель дня', 'Kun maqsadi'), l('Reach the goal of a daily life.', 'Выполните цель жизни дня.', 'Kun hayotining maqsadiga erishing.'), { meta: (p) => Object.values(p.daily ?? {}).some((x) => x === 1) }),
+  a('daily_streak', '🔥', l('A week on fire', 'Неделя в огне', 'Olovli hafta'), l('Reach the daily goal 7 days in a row.', 'Выполните цель дня 7 дней подряд.', 'Kun maqsadiga 7 kun ketma-ket erishing.'), { meta: (p) => dailyStreak(p.daily) >= 7 }),
   a('dynasty', '🌳', l('Dynasty', 'Династия', 'Sulola'), l('Reach the third generation of a family.', 'Дойдите до третьего поколения семьи.', 'Oilaning uchinchi avlodiga yeting.'), { life: (s) => (s.gen ?? 1) >= 3 }),
   a('bloodline', '🏰', l('Bloodline', 'Родословная', 'Shajara'), l('Reach the fifth generation of a family.', 'Дойдите до пятого поколения семьи.', 'Oilaning beshinchi avlodiga yeting.'), { life: (s) => (s.gen ?? 1) >= 5 }),
   a('mafia', '🎩', l('The boss', 'Босс', 'Xo\'jayin'), l('Become a crime boss.', 'Станьте криминальным авторитетом.', 'Jinoyat olami boshlig\'i bo\'ling.'), { life: (s) => s.career === 'mafia' }),

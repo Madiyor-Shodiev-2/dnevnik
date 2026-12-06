@@ -5,7 +5,9 @@ import { EVENT_MAP } from '../content/events';
 import { ITEMS } from '../content/items';
 import { LINES } from '../content/lines';
 import type { CountryId, Delta, DiaryEntry, Gender, PathId } from '../engine/types';
-import { fmt, Lang, Params, txt } from '../i18n/lang';
+import { fmt, gendered, Lang, Params, txt } from '../i18n/lang';
+import type { DailyGoal } from '../engine/daily';
+import { TRAIT_MAP } from '../engine/traits';
 import { ui, UIKey } from '../i18n/ui';
 
 export const LangContext = createContext<Lang>('en');
@@ -92,4 +94,18 @@ export function renderEntry(e: DiaryEntry, lang: Lang, gender: Gender, country: 
     out.outcome = L(fmt(txt(ev.auto[e.o].text, lang, gender), p));
   }
   return out;
+}
+
+/** "🎯 Live to 85" for the daily life goal. */
+export function goalText(goal: DailyGoal, lang: Lang, gender: Gender, country: CountryId): string {
+  const raw = ui(lang)[`goal_${goal.id}` as UIKey];
+  return `${goal.icon} ${gendered(fmt(raw, goal.amount ? { amount: money(goal.amount, country) } : undefined), gender)}`;
+}
+
+export function traitName(id: string, lang: Lang, gender: Gender): string {
+  return `${TRAIT_MAP[id]?.icon ?? ''} ${gendered(ui(lang)[`trait_${id}` as UIKey] ?? id, gender)}`;
+}
+
+export function traitDesc(id: string, lang: Lang, gender: Gender): string {
+  return gendered(ui(lang)[`traitd_${id}` as UIKey] ?? '', gender);
 }

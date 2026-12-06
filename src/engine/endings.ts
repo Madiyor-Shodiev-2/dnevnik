@@ -71,6 +71,11 @@ export function parseEndingId(id: string): { path: PathId; cause: DeathCause; le
   return { path, cause, legacy };
 }
 
+/** Turkish lower-casing: İ→i and I→ı (String.toLowerCase would turn "İ" into "i̇"). */
+function trLower(x: string): string {
+  return x.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
+}
+
 export function endingTitle(id: string, lang: Lang, gender: Gender): string {
   const sp = SPECIAL_ENDINGS.find((e) => e.id === id);
   if (sp) return g(sp.title, lang, gender);
@@ -84,6 +89,7 @@ export function endingTitle(id: string, lang: Lang, gender: Gender): string {
   // Romance languages: noun first, adjective after ("El médico olvidado").
   else if (lang === 'es' || lang === 'pt' || lang === 'fr') title = `${noun} ${adj.toLowerCase()}`;
   else if (lang === 'de') title = `${adj} ${noun}`;
+  else if (lang === 'tr') title = `${adj} ${trLower(noun)}`;
   else title = `${adj} ${noun.toLowerCase()}`;
   return title.charAt(0).toUpperCase() + title.slice(1);
 }

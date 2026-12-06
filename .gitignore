@@ -40,3 +40,9 @@ yarn-error.*
 /ios
 /android
 i18n-source.json
+
+# store credentials (never commit)
+google-play-service-account.json
+*.p8
+*.p12
+*.mobileprovision

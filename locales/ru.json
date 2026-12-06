@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Дневник"
+  },
+  "android": {
+    "app_name": "Дневник"
+  }
+}

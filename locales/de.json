@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Tagebuch"
+  },
+  "android": {
+    "app_name": "Tagebuch"
+  }
+}

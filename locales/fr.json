@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Journal"
+  },
+  "android": {
+    "app_name": "Journal"
+  }
+}

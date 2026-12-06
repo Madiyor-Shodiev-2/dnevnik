@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Kundalik"
+  },
+  "android": {
+    "app_name": "Kundalik"
+  }
+}

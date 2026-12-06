@@ -14,8 +14,14 @@
         "CFBundleLocalizations": [
           "en",
           "ru",
-          "uz"
-        ]
+          "uz",
+          "es",
+          "pt",
+          "de",
+          "tr",
+          "fr"
+        ],
+        "CFBundleAllowMixedLocalizations": true
       }
     },
     "android": {
@@ -26,7 +32,13 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.dnevnik.diary"
+      "package": "com.dnevnik.diary",
+      "permissions": [],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -35,6 +47,16 @@
     "backgroundColor": "#F3EBD8",
     "plugins": [
       "expo-localization"
-    ]
+    ],
+    "locales": {
+      "en": "./locales/en.json",
+      "ru": "./locales/ru.json",
+      "uz": "./locales/uz.json",
+      "es": "./locales/es.json",
+      "pt": "./locales/pt.json",
+      "de": "./locales/de.json",
+      "tr": "./locales/tr.json",
+      "fr": "./locales/fr.json"
+    }
   }
 }

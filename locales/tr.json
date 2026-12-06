@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Günlük"
+  },
+  "android": {
+    "app_name": "Günlük"
+  }
+}

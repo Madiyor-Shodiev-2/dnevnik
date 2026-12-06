@@ -25,6 +25,7 @@ import { NewLifeScreen } from './src/ui/screens/NewLife';
 import { LangContext } from './src/ui/i18n';
 import { C, serif } from './src/ui/theme';
 import * as Save from './src/storage/save';
+import { playSfx, setSoundPrefs } from './src/ui/sound';
 
 type Screen = 'menu' | 'new' | 'diary' | 'inventory' | 'jobs' | 'ending' | 'book' | 'ach' | 'lang';
 
@@ -46,11 +47,14 @@ export default function App() {
   const [profile, setProfile] = useState<Profile>(emptyProfile());
   const [end, setEnd] = useState<{ ending: EndingResult; newEndings: string[]; newAchievements: string[] } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [sound, setSound] = useState<Save.SoundPrefs>({ sfx: true, music: true });
   const toastA = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     (async () => {
-      const [l, p, s] = await Promise.all([Save.loadLang(), Save.loadProfile(), Save.loadLife()]);
+      const [l, p, s, snd] = await Promise.all([Save.loadLang(), Save.loadProfile(), Save.loadLife(), Save.loadSound()]);
+      setSound(snd);
+      setSoundPrefs(snd);
       setLang(l ?? deviceLang());
       setProfile(p);
       if (s?.alive) setLife(s);
@@ -60,6 +64,7 @@ export default function App() {
 
   const showToast = (ids: string[]) => {
     if (!ids.length) return;
+    playSfx('chime');
     const a = ACHIEVEMENT_MAP[ids[0]];
     setToast(`${a.icon}  ${ui(lang).achievementUnlocked}: ${txt(a.title, lang)}`);
     toastA.setValue(0);
@@ -77,6 +82,7 @@ export default function App() {
     if (r.ending) {
       Save.saveLife(null);
       haptic('heavy');
+      playSfx('end');
       setEnd({ ending: r.ending, newEndings: r.newEndings, newAchievements: r.newAchievements });
       setTimeout(() => setScreen('ending'), 1400);
     } else {
@@ -144,8 +150,8 @@ export default function App() {
           {screen === 'diary' && life && (
             <DiaryScreen
               life={life}
-              onChoose={(i) => { haptic('light'); apply(makeChoice(life, profile, i)); }}
-              onNext={() => { haptic('light'); apply(nextYear(life, profile)); }}
+              onChoose={(i) => { haptic('light'); playSfx('tap'); apply(makeChoice(life, profile, i)); }}
+              onNext={() => { haptic('light'); playSfx('page'); apply(nextYear(life, profile)); }}
               onInventory={() => setScreen('inventory')}
               onJobs={() => setScreen('jobs')}
               onMenu={() => setScreen(life.alive ? 'menu' : 'ending')}
@@ -167,7 +173,12 @@ export default function App() {
           )}
           {screen === 'book' && <BookScreen profile={profile} onBack={() => setScreen('menu')} />}
           {screen === 'ach' && <AchievementsScreen profile={profile} onBack={() => setScreen('menu')} />}
-          {screen === 'lang' && <LanguageScreen onBack={() => setScreen('menu')} onPick={(l) => { setLang(l); Save.saveLang(l); }} />}
+          {screen === 'lang' && <LanguageScreen
+              onBack={() => setScreen('menu')}
+              onPick={(l) => { setLang(l); Save.saveLang(l); }}
+              sound={sound}
+              onSound={(snd) => { setSound(snd); setSoundPrefs(snd); Save.saveSound(snd); if (snd.sfx) playSfx('tap'); }}
+            />}
           {toast && (
             <Animated.View pointerEvents="none" style={[st.toast, { opacity: toastA, transform: [{ translateY: toastA.interpolate({ inputRange: [0, 1], outputRange: [-20, 0] }) }] }]}>
               <Text style={st.toastText}>{toast}</Text>

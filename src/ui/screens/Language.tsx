@@ -1,10 +1,12 @@
 import React from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Lang, LANG_NAMES, LANGS } from '../../i18n/lang';
 import { Header, PaperButton } from '../components';
 import { useT } from '../i18n';
 
-export function LanguageScreen({ onPick, onBack }: { onPick: (l: Lang) => void; onBack: () => void }) {
+import type { SoundPrefs } from '../../storage/save';
+
+export function LanguageScreen({ onPick, onBack, sound, onSound }: { onPick: (l: Lang) => void; onBack: () => void; sound: SoundPrefs; onSound: (s: SoundPrefs) => void }) {
   const { t, lang } = useT();
   return (
     <>
@@ -13,6 +15,9 @@ export function LanguageScreen({ onPick, onBack }: { onPick: (l: Lang) => void; 
         {LANGS.map((l) => (
           <PaperButton key={l} label={LANG_NAMES[l]} kind={l === lang ? 'primary' : 'ghost'} onPress={() => onPick(l)} />
         ))}
+        <View style={{ height: 20 }} />
+        <PaperButton kind="ghost" label={`🔊  ${t('sound')}: ${t(sound.sfx ? 'on' : 'off')}`} onPress={() => onSound({ ...sound, sfx: !sound.sfx })} />
+        <PaperButton kind="ghost" label={`🎵  ${t('music')}: ${t(sound.music ? 'on' : 'off')}`} onPress={() => onSound({ ...sound, music: !sound.music })} />
       </ScrollView>
     </>
   );

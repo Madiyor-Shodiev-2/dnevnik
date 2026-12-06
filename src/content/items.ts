@@ -71,6 +71,8 @@ const list: ItemDef[] = [
   { id: 'medal', name: l('Medal', 'Медаль', 'Medal'), size: 1, icon: '🎖️' },
 ];
 
+for (const i of list) i.name.k = `item.${i.id}`;
+
 export const ITEMS: Record<string, ItemDef> = Object.fromEntries(list.map((i) => [i.id, i]));
 
 export function item(id: string): ItemDef {

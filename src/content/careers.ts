@@ -46,3 +46,5 @@ export const CAREERS: Record<PathId, CareerDef> = {
 export function salaryOf(id: PathId, level: number): number {
   return Math.round(CAREERS[id].salary * Math.pow(1.35, level));
 }
+
+for (const c of Object.values(CAREERS)) c.name.k = `career.${c.id}`;

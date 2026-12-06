@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ACHIEVEMENT_MAP } from '../../engine/achievements';
 import { EndingResult, endingEpilogue, endingSubtitle, endingTitle } from '../../engine/endings';
 import type { LifeState } from '../../engine/types';
+import { txt } from '../../i18n/lang';
 import { FadeIn, PaperButton } from '../components';
 import { useT } from '../i18n';
 import { C, hand, serif } from '../theme';
@@ -33,7 +34,7 @@ export function EndingScreen(p: { life: LifeState; ending: EndingResult; newEndi
         <FadeIn delay={1400} style={st.card}>
           <Text style={st.sub}>{t('achievementUnlocked')}</Text>
           {p.newAchievements.map((id) => (
-            <Text key={id} style={st.ach}>{ACHIEVEMENT_MAP[id]?.icon} {ACHIEVEMENT_MAP[id]?.title[lang]}</Text>
+            <Text key={id} style={st.ach}>{ACHIEVEMENT_MAP[id]?.icon} {ACHIEVEMENT_MAP[id] ? txt(ACHIEVEMENT_MAP[id].title, lang) : id}</Text>
           ))}
         </FadeIn>
       )}

@@ -87,7 +87,7 @@ export const CRIME = [
     ],
   }),
   ev({
-    id: 'mafia_invite', minAge: 22, maxAge: 55, cond: (s) => (s.career === 'thief' && s.careerLevel >= 1) || (s.pathScores.mafia ?? 0) >= 6, once: true,
+    id: 'mafia_invite', minAge: 22, maxAge: 55, cond: (s) => (s.career === 'thief' && s.careerLevel >= 1) || (s.pathScores.mafia ?? 0) >= 6,
     text: L3('A man in an expensive suit says the boss wants to meet me.', 'Мужчина в дорогом костюме говорит, что босс хочет со мной встретиться.', 'Qimmatbaho kostyumli bir erkak xo\'jayin men bilan uchrashmoqchi ekanini aytdi.'),
     choices: [
       c(L3('Accept and climb the ladder', 'Согласиться и подниматься по лестнице', 'Rozi bo\'lib, zinapoyadan ko\'tarilish'), [o(L3('Years later, they call me "boss" now.', 'Спустя годы «боссом» теперь называют меня.', 'Yillar o\'tib, endi meni «xo\'jayin» deb chaqirishadi.'), { career: 'mafia', wear: ['coat', 'trousers'], give: ['gun'], fame: 15, stats: { morality: -15 } })]),

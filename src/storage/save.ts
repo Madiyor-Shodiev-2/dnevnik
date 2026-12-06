@@ -3,7 +3,7 @@ import type { Lang } from '../i18n/lang';
 import { emptyProfile, Profile } from '../engine/achievements';
 import type { LifeState } from '../engine/types';
 
-const K = { life: 'dnevnik.life.v1', profile: 'dnevnik.profile.v1', lang: 'dnevnik.lang' };
+const K = { life: 'dnevnik.life.v2', profile: 'dnevnik.profile.v1', lang: 'dnevnik.lang' };
 
 async function read<T>(key: string): Promise<T | null> {
   try {

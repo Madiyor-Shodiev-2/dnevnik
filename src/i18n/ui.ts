@@ -1,6 +1,18 @@
 import type { Lang } from './lang';
 
 const en = {
+  country: 'Country of birth',
+  jobs: 'Look for work',
+  jobsTitle: 'Jobs',
+  apply: 'Apply',
+  chance: 'Chance {p}%',
+  needsReq: 'Needs: {req}',
+  triedMonth: 'You already applied this month. Turn the page first.',
+  quitJob: 'Quit my job',
+  currentJob: 'Current job: {job}',
+  hired: 'Hired!',
+  rejected: 'They said no.',
+  months: 'January,February,March,April,May,June,July,August,September,October,November,December',
   title: 'Diary',
   tagline: 'One life. Every choice is a page.',
   continue: 'Continue life',
@@ -69,6 +81,18 @@ const en = {
 export type UIKey = keyof typeof en;
 
 const ru: Record<UIKey, string> = {
+  country: 'Страна рождения',
+  jobs: 'Искать работу',
+  jobsTitle: 'Работа',
+  apply: 'Откликнуться',
+  chance: 'Шанс {p}%',
+  needsReq: 'Нужно: {req}',
+  triedMonth: 'В этом месяце вы уже откликались. Сначала переверните страницу.',
+  quitJob: 'Уволиться',
+  currentJob: 'Сейчас: {job}',
+  hired: 'Взяли!',
+  rejected: 'Отказали.',
+  months: 'январь,февраль,март,апрель,май,июнь,июль,август,сентябрь,октябрь,ноябрь,декабрь',
   title: 'Дневник',
   tagline: 'Одна жизнь. Каждый выбор — страница.',
   continue: 'Продолжить жизнь',
@@ -135,6 +159,18 @@ const ru: Record<UIKey, string> = {
 };
 
 const uz: Record<UIKey, string> = {
+  country: "Tug'ilgan mamlakat",
+  jobs: 'Ish qidirish',
+  jobsTitle: 'Ish',
+  apply: 'Ariza berish',
+  chance: 'Imkoniyat {p}%',
+  needsReq: 'Kerak: {req}',
+  triedMonth: 'Bu oy allaqachon ariza berdingiz. Avval sahifani varaqlang.',
+  quitJob: 'Ishdan ketish',
+  currentJob: 'Hozirgi ish: {job}',
+  hired: 'Qabul qilindingiz!',
+  rejected: 'Rad etishdi.',
+  months: 'yanvar,fevral,mart,aprel,may,iyun,iyul,avgust,sentabr,oktabr,noyabr,dekabr',
   title: 'Kundalik',
   tagline: 'Bitta hayot. Har bir tanlov — bir sahifa.',
   continue: 'Hayotni davom ettirish',
@@ -200,4 +236,14 @@ const uz: Record<UIKey, string> = {
   move: "Ko'chirish uchun boshqa joyni bosing",
 };
 
-export const UI: Record<Lang, Record<UIKey, string>> = { en, ru, uz };
+import { de, es, fr, pt, tr } from './uiMore';
+
+export const UI: Record<Lang, Record<UIKey, string>> = { en, ru, uz, es, pt, de, tr, fr };
+
+export function ui(lang: Lang): Record<UIKey, string> {
+  return UI[lang] ?? UI.en;
+}
+
+export function monthName(lang: Lang, m: number): string {
+  return ui(lang).months.split(',')[m] ?? '';
+}

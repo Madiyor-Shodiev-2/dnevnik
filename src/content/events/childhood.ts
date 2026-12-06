@@ -2,7 +2,7 @@ import { c, ev, L3, o } from './dsl';
 
 export const CHILDHOOD = [
   ev({
-    id: 'baby_first_word', minAge: 1, maxAge: 2, once: true,
+    id: 'baby_first_word', minAge: 1, maxAge: 2,
     text: L3('Everyone is waiting for my first word.', 'Все ждут моего первого слова.', 'Hamma birinchi so\'zimni kutyapti.'),
     choices: [
       c(L3('"Mama"', '«Мама»', '«Ona»'), [o(L3('Mom cried with happiness.', 'Мама расплакалась от счастья.', 'Onam baxtdan yig\'lab yubordi.'), { stats: { happiness: 5 } })]),
@@ -11,7 +11,7 @@ export const CHILDHOOD = [
     ],
   }),
   ev({
-    id: 'toddler_clothes', minAge: 3, maxAge: 4, once: true,
+    id: 'toddler_clothes', minAge: 3, maxAge: 4,
     text: L3('Mom brought home my first real clothes with pockets!', 'Мама принесла мою первую настоящую одежду с карманами!', 'Onam cho\'ntakli birinchi haqiqiy kiyimimni olib keldi!'),
     choices: [
       c(L3('Fill the pockets with stones', 'Набить карманы камушками', 'Cho\'ntaklarni toshchalar bilan to\'ldirish'), [o(L3('Shorts on, T-shirt on, pockets heavy. Happy.', 'Шорты, футболка, тяжёлые карманы. Счастье.', 'Shortik, futbolka, og\'ir cho\'ntaklar. Baxt.'), { wear: ['shorts', 'tshirt'], stats: { happiness: 4 } })]),
@@ -31,7 +31,7 @@ export const CHILDHOOD = [
     ],
   }),
   ev({
-    id: 'school_start', minAge: 6, maxAge: 7, once: true,
+    id: 'school_start', minAge: 6, maxAge: 7,
     text: L3('First day of school. A new backpack, new jeans, a lot of strangers.', 'Первый день в школе. Новый рюкзак, новые джинсы и куча незнакомцев.', 'Maktabdagi birinchi kun. Yangi ryukzak, yangi jinsi shim va ko\'plab notanish odamlar.'),
     choices: [
       c(L3('Sit at the front', 'Сесть за первую парту', 'Birinchi partaga o\'tirish'), [o(L3('The teacher noticed me right away.', 'Учительница сразу меня заметила.', 'O\'qituvchi meni darhol payqadi.'), { stats: { smarts: 4 }, education: 'school', wear: ['school_bag', 'jeans'], give: ['book'] })]),
@@ -65,7 +65,7 @@ export const CHILDHOOD = [
     ],
   }),
   ev({
-    id: 'pet_dog', minAge: 6, maxAge: 14, once: true,
+    id: 'pet_dog', minAge: 6, maxAge: 14,
     text: L3('A stray puppy followed me home.', 'За мной до дома увязался бездомный щенок.', 'Uygacha orqamdan daydi kuchukcha ergashib keldi.', 'За мной до дома увязался бездомный щенок.'),
     choices: [
       c(L3('Beg parents to keep it', 'Упросить родителей оставить', 'Ota-onamdan qoldirishni iltimos qilish'), [
@@ -76,7 +76,7 @@ export const CHILDHOOD = [
     ],
   }),
   ev({
-    id: 'child_hobby', minAge: 7, maxAge: 12, once: true,
+    id: 'child_hobby', minAge: 7, maxAge: 12,
     text: L3('Parents want me to choose an after-school club.', 'Родители хотят, чтобы я выбрал кружок.', 'Ota-onam to\'garak tanlashimni xohlashyapti.', 'Родители хотят, чтобы я выбрала кружок.'),
     choices: [
       c(L3('Football', 'Футбол', 'Futbol'), [o(L3('I run faster than anyone in class.', 'Я бегаю быстрее всех в классе.', 'Sinfda hammadan tez yuguraman.'), { stats: { health: 5 }, path: { athlete: 4 }, give: ['ball'], set: ['sporty'] })]),

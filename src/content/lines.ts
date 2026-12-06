@@ -15,7 +15,7 @@ export const LINES: Record<string, GL> = {
     'Тихий год. Писать не о чем, и, может быть, это и есть счастье.',
     "Sokin yil. Yozadigan narsa yo'q, balki baxt shudir.",
   ),
-  salary: g('Work brought in ${amount} this year.', 'Работа принесла за год ${amount}.', 'Ish bu yil ${amount} keltirdi.'),
+  salary: g('My salary is now {amount} a year.', 'Моя зарплата теперь {amount} в год.', 'Maoshim endi yiliga {amount}.'),
   prison_year: g(
     'Another year behind bars. {left} left.',
     'Ещё один год за решёткой. Осталось: {left}.',
@@ -50,6 +50,29 @@ export const LINES: Record<string, GL> = {
     'Полиция обыскала карманы и нашла: {item}.',
     "Politsiya cho'ntaklarimni tintib, {item} topdi.",
   ),
+  bday_child: g(
+    'My birthday! I am {age}. Cake, candles, and everyone sang.',
+    'Мой день рождения! Мне {age}. Торт, свечи, и все пели.',
+    "Tug'ilgan kunim! Men {age} yoshdaman. Tort, shamlar, hamma qo'shiq aytdi.",
+  ),
+  bday_teen: g(
+    'Turned {age}. I feel older than the number.',
+    'Исполнилось {age}. Чувствую себя старше, чем эта цифра.',
+    "{age} yoshga to'ldim. O'zimni bu raqamdan kattaroq his qilyapman.",
+  ),
+  bday_adult: g(
+    '{age} today. Another year written into this diary.',
+    'Сегодня мне {age}. Ещё один год вписан в этот дневник.',
+    "Bugun {age} yoshga to'ldim. Bu kundalikka yana bir yil yozildi.",
+  ),
+  bday_old: g(
+    '{age}. The candles cost more than the cake now.',
+    '{age}. Свечи теперь стоят дороже торта.',
+    '{age} yosh. Endi shamlar tortdan qimmatroq.',
+  ),
+  job_got: g('I got a job: {job}.', 'Меня взяли на работу: {job}.', 'Ishga qabul qilindim: {job}.'),
+  job_rejected: g('Applied for a job ({job}). They said no.', 'Пытался устроиться ({job}). Отказали.', 'Ishga kirishga urindim ({job}). Rad etishdi.', 'Пыталась устроиться ({job}). Отказали.'),
+  job_quit: g('I quit my job ({job}). Freedom, and no salary.', 'Я уволился ({job}). Свобода и никакой зарплаты.', "Ishdan ketdim ({job}). Erkinlik, lekin maosh yo'q.", 'Я уволилась ({job}). Свобода и никакой зарплаты.'),
   // death lines (last page)
   death_old_age: g('I fell asleep and did not wake up.', 'Я уснул и не проснулся.', 'Uxladim va boshqa uyg\'onmadim.', 'Я уснула и не проснулась.'),
   death_illness: g('The illness won in the end.', 'Болезнь в конце концов победила.', 'Oxir-oqibat kasallik g\'olib chiqdi.'),
@@ -62,3 +85,5 @@ export const LINES: Record<string, GL> = {
   death_war: g('The war took me, like so many others.', 'Война забрала меня, как и многих других.', 'Urush meni ham ko\'plar qatori olib ketdi.'),
   death_adventure: g('I died doing what I loved most: chasing adventure.', 'Я погиб, делая то, что любил больше всего, — в погоне за приключением.', 'Eng sevgan ishim — sarguzasht ortidan quvib halok bo\'ldim.', 'Я погибла, делая то, что любила больше всего, — в погоне за приключением.'),
 };
+
+for (const [k, v] of Object.entries(LINES)) v.k = `line.${k}`;

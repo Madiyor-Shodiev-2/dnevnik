@@ -13,7 +13,7 @@ export const PRISON = [
     ],
   }),
   ev({
-    id: 'prison_gang', minAge: 14, maxAge: 100, prison: true, once: true,
+    id: 'prison_gang', minAge: 14, maxAge: 100, prison: true,
     text: L3('A gang offers protection. In exchange: "favours".', 'Банда предлагает защиту. Взамен — «услуги».', 'To\'da himoya taklif qilyapti. Evaziga — «xizmatlar».'),
     choices: [
       c(L3('Join them', 'Вступить', 'Qo\'shilish'), [o(L3('Nobody touches me now. I owe them, though.', 'Теперь меня никто не трогает. Но я им должен.', 'Endi menga hech kim tegmaydi. Lekin ulardan qarzdorman.', 'Теперь меня никто не трогает. Но я им должна.'), { set: ['prison_gang', 'gang_contact'], path: { mafia: 4 }, stats: { morality: -5 } })]),
@@ -33,7 +33,7 @@ export const PRISON = [
     text: L3('A fight breaks out in the yard. Someone is coming at me.', 'Во дворе драка. Кто-то идёт прямо на меня.', 'Hovlida mushtlashuv. Kimdir to\'g\'ri menga qarab kelyapti.'),
     choices: [
       c(L3('Use the shiv', 'Пустить в ход заточку', 'Charxlangan temirni ishlatish'), [
-        o(L3('He backed off. The guards added two years.', 'Он отступил. Охрана добавила два года.', 'U chekindi. Qorovullar ikki yil qo\'shishdi.'), { take: ['shiv'], stats: { morality: -8 }, run: (s) => { s.prison.yearsLeft += 2; } }, 3),
+        o(L3('He backed off. The guards added two years.', 'Он отступил. Охрана добавила два года.', 'U chekindi. Qorovullar ikki yil qo\'shishdi.'), { take: ['shiv'], stats: { morality: -8 }, run: (s) => { s.prison.monthsLeft += 24; } }, 3),
         o(L3('He had one too.', 'У него тоже была.', 'Unda ham bor ekan.'), { die: 'in_prison' }, 1),
       ], { item: 'shiv' }),
       c(L3('Fight with fists', 'Драться кулаками', 'Mushtlashish'), [
@@ -53,7 +53,7 @@ export const PRISON = [
     ],
   }),
   ev({
-    id: 'prison_parole', minAge: 14, maxAge: 100, prison: true, cond: (s) => s.prison.yearsLeft >= 2,
+    id: 'prison_parole', minAge: 14, maxAge: 100, prison: true, cond: (s) => s.prison.monthsLeft >= 24,
     text: L3('Parole hearing.', 'Слушание об условно-досрочном освобождении.', 'Muddatidan oldin ozod qilish bo\'yicha sud majlisi.'),
     choices: [
       c(L3('Show sincere regret', 'Искренне раскаяться', 'Chin dildan pushaymon bo\'lish'), [
@@ -64,12 +64,12 @@ export const PRISON = [
     ],
   }),
   ev({
-    id: 'prison_escape', minAge: 16, maxAge: 80, prison: true, cond: (s) => s.prison.yearsLeft >= 3, weight: 5,
+    id: 'prison_escape', minAge: 16, maxAge: 80, prison: true, cond: (s) => s.prison.monthsLeft >= 36, weight: 5,
     text: L3('My cellmate found a weak spot in the wall.', 'Сокамерник нашёл слабое место в стене.', 'Kameradoshim devorda zaif joy topdi.'),
     choices: [
       c(L3('Escape tonight', 'Бежать этой ночью', 'Shu kecha qochish'), [
         o(L3('Free. Running. A new name from now on.', 'Свобода. Бег. Отныне новое имя.', 'Ozodlik. Qochish. Bundan buyon yangi ism.'), { release: true, set: ['escaped', 'fugitive'], stats: { happiness: 10 } }, 2),
-        o(L3('Searchlight. Dogs. Five more years.', 'Прожектор. Собаки. Ещё пять лет.', 'Projektor. Itlar. Yana besh yil.'), { run: (s) => { s.prison.yearsLeft += 5; } }, 3),
+        o(L3('Searchlight. Dogs. Five more years.', 'Прожектор. Собаки. Ещё пять лет.', 'Projektor. Itlar. Yana besh yil.'), { run: (s) => { s.prison.monthsLeft += 60; } }, 3),
         o(L3('The guard on the tower did not miss.', 'Охранник на вышке не промахнулся.', 'Minoradagi qorovul xato qilmadi.'), { die: 'in_prison' }, 1),
       ]),
       c(L3('Stay and serve my time', 'Остаться и отсидеть', 'Qolib, muddatni o\'tash'), [o(L3('He went alone. They brought him back in a week.', 'Он ушёл один. Через неделю его вернули.', 'U yolg\'iz ketdi. Bir haftadan keyin qaytarib kelishdi.'), { set: ['good_behaviour'] })]),

@@ -6,7 +6,16 @@ import type { GL } from '../src/engine/types';
 
 const texts = (t: GL) => [t.en, t.ru, t.uz];
 
+import { allTexts } from '../src/i18n/registry';
+
 describe('content', () => {
+  it('every text has a unique translation key', () => {
+    const all = allTexts();
+    const keys = all.map((t) => t.k);
+    expect(keys.every(Boolean)).toBe(true);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
   it('event ids are unique', () => {
     const ids = EVENTS.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);

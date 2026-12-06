@@ -7,22 +7,6 @@ const single = (s: LifeState) => !s.rel.partner;
 export const ADULT = [
   /* ---------- work ---------- */
   ev({
-    id: 'job_search', minAge: 18, maxAge: 60, weight: (s) => (unemployed(s) ? 30 : 0),
-    text: L3('I need a job. What do I look for?', 'Мне нужна работа. Что искать?', 'Menga ish kerak. Nima izlayman?'),
-    choices: [
-      c(L3('Hospital (needs a diploma)', 'Больница (нужен диплом)', 'Shifoxona (diplom kerak)'), [o(L3('They hired me.', 'Меня взяли.', 'Meni ishga olishdi.'), { career: 'doctor' })], { req: (s) => s.education === 'university' }),
-      c(L3('IT company', 'IT-компания', 'IT kompaniya'), [
-        o(L3('Passed the interview!', 'Прошёл собеседование!', 'Suhbatdan o\'tdim!', 'Прошла собеседование!'), { career: 'programmer' }, (s) => s.stats.smarts),
-        o(L3('"We\'ll call you back." They did not.', '«Мы вам перезвоним». Не перезвонили.', '«Sizga qo\'ng\'iroq qilamiz». Qilishmadi.'), { stats: { happiness: -3 } }, 50),
-      ]),
-      c(L3('A restaurant kitchen', 'Кухня ресторана', 'Restoran oshxonasi'), [o(L3('Burns on my hands, but I love it.', 'Ожоги на руках, но мне нравится.', 'Qo\'llarimda kuyiklar, lekin bu menga yoqadi.'), { career: 'chef' })]),
-      c(L3('Police academy', 'Полицейская академия', 'Politsiya akademiyasi'), [o(L3('Badge and uniform.', 'Значок и форма.', 'Nishon va forma.'), { career: 'police', wear: ['belt'] })], { req: (s) => !s.flags.ex_con }),
-      c(L3('Farm work in the village', 'Работа на ферме в деревне', 'Qishloqda fermada ishlash'), [o(L3('Early mornings and fresh air.', 'Ранние подъёмы и свежий воздух.', 'Erta turish va toza havo.'), { career: 'farmer', stats: { health: 3 } })]),
-      c(L3('Factory / construction', 'Завод или стройка', 'Zavod yoki qurilish'), [o(L3('Hard work, honest pay.', 'Тяжёлая работа, честные деньги.', 'Og\'ir ish, halol pul.'), { career: 'worker' })]),
-      c(L3('Steal for a living', 'Жить воровством', 'O\'g\'rilik bilan kun ko\'rish'), [o(L3('The city is full of open windows.', 'Город полон открытых окон.', 'Shahar ochiq derazalarga to\'la.'), { career: 'thief', give: ['lockpick'], stats: { morality: -8 } })]),
-    ],
-  }),
-  ev({
     id: 'creative_break', minAge: 16, maxAge: 45, cond: (s) => unemployed(s) || s.career === 'worker' || s.career === 'chef',
     weight: (s) => ((s.pathScores.musician ?? 0) + (s.pathScores.artist ?? 0) + (s.pathScores.athlete ?? 0) >= 4 ? 12 : 2),
     text: L3('Someone saw my talent and offered a chance.', 'Кто-то заметил мой талант и предложил шанс.', 'Kimdir iste\'dodimni payqab, imkoniyat taklif qildi.'),
@@ -292,7 +276,7 @@ export const ADULT = [
     ],
   }),
   ev({
-    id: 'war_draft', minAge: 18, maxAge: 45, once: true, weight: 2, cond: (s) => s.career !== 'soldier',
+    id: 'war_draft', minAge: 18, maxAge: 45, weight: 2, cond: (s) => s.career !== 'soldier',
     text: L3('War broke out. A draft notice is in my mailbox.', 'Началась война. В почтовом ящике повестка.', 'Urush boshlandi. Pochta qutimda chaqiruv qog\'ozi.'),
     choices: [
       c(L3('Go and serve', 'Пойти служить', 'Borib xizmat qilish'), [

@@ -1,12 +1,11 @@
-import type { Lang, Params } from '../i18n/lang';
+import type { Params } from '../i18n/lang';
 import { CAREERS, salaryOf } from '../content/careers';
+import { randomName } from '../content/countries';
 import { EVENT_MAP, EVENTS } from '../content/events';
-import { item } from '../content/items';
-import { randomName } from '../content/names';
+import { JOBS } from '../content/jobs';
 import * as Inv from './inventory';
 import { Rng } from './rng';
-import type { Choice, DeathCause, Effect, Gender, GameEvent, LifeState, Outcome, StatKey } from './types';
-import { STAT_KEYS } from './types';
+import type { Choice, CountryId, DeathCause, Effect, Gender, GameEvent, LifeState, Outcome, PathId, StatKey } from './types';
 
 export const MAX_AGE = 100;
 
@@ -14,7 +13,7 @@ const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 const clamp = (v: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, Math.round(v)));
 
 export function inPrison(s: LifeState): boolean {
-  return s.prison.yearsLeft > 0;
+  return s.prison.monthsLeft > 0;
 }
 
 export function flag(s: LifeState, f: string): number {
@@ -31,7 +30,6 @@ export function params(s: LifeState): Params {
     partner: s.rel.partner?.name ?? '',
     child: s.rel.children[s.rel.children.length - 1]?.name ?? '',
     age: s.age,
-    money: s.money,
   };
 }
 
@@ -40,25 +38,29 @@ export function params(s: LifeState): Params {
 export interface NewLifeOptions {
   name: string;
   gender: Gender;
+  country: CountryId;
   seed?: number;
-  /** Language used to name the people the hero meets. */
-  lang: Lang;
 }
 
 export function createLife(o: NewLifeOptions): LifeState {
   const rng = new Rng(o.seed ?? Math.floor(Math.random() * 2 ** 31));
   const stat = () => rng.int(25, 85);
+  const birthMonth = rng.int(0, 11);
   const s: LifeState = {
     v: 1,
     seed: 0,
-    name: o.name.trim() || randomName(o.lang, o.gender, rng.next()),
+    name: o.name.trim() || randomName(o.country, o.gender, rng.next()),
     gender: o.gender,
+    country: o.country,
     age: 0,
+    month: birthMonth,
+    birthMonth,
+    t: 0,
     alive: true,
     stats: { health: rng.int(60, 100), happiness: rng.int(60, 90), smarts: stat(), looks: stat(), morality: rng.int(45, 70) },
     money: 0,
     fame: 0,
-    flags: { lang_uz: o.lang === 'uz' ? 1 : 0, lang_ru: o.lang === 'ru' ? 1 : 0 },
+    flags: {},
     career: null,
     lastCareer: null,
     careerYears: 0,
@@ -66,7 +68,7 @@ export function createLife(o: NewLifeOptions): LifeState {
     education: 'none',
     pathScores: {},
     rel: { partner: null, married: false, marriages: 0, exes: 0, lovers: 0, children: [], parentsAlive: rng.chance(0.85) ? 2 : 1, friends: 0 },
-    prison: { yearsLeft: 0, totalYears: 0, convictions: 0 },
+    prison: { monthsLeft: 0, totalMonths: 0, convictions: 0 },
     hasHome: true,
     inv: Inv.emptyInventory(),
     diary: [{ age: 0, entries: [] }],
@@ -78,8 +80,7 @@ export function createLife(o: NewLifeOptions): LifeState {
   s.flags.rich_family = rng.chance(0.15) ? 1 : 0;
   s.flags.poor_family = !s.flags.rich_family && rng.chance(0.3) ? 1 : 0;
   line(s, 'born', { name: s.name });
-  const r = Inv.addItem(s.inv, 'rattle', true);
-  s.inv = r.inv;
+  s.inv = Inv.addItem(s.inv, 'rattle', true).inv;
   s.seed = rng.seed;
   return s;
 }
@@ -95,27 +96,24 @@ function page(s: LifeState) {
   return p;
 }
 
-function line(s: LifeState, k: string, p?: Params) {
-  page(s).entries.push(p ? { k, p } : { k });
+export function line(s: LifeState, k: string, p?: Params) {
+  page(s).entries.push(p ? { k, p, m: s.month } : { k, m: s.month });
 }
 
 /* ---------------- events ---------------- */
-
-export function langOf(s: LifeState): Lang {
-  return s.flags.lang_uz ? 'uz' : s.flags.lang_ru ? 'ru' : 'en';
-}
 
 function eventWeight(ev: GameEvent, s: LifeState): number {
   const w = ev.weight ?? 10;
   return typeof w === 'function' ? w(s) : w;
 }
 
+/** Events never repeat within one life. */
 export function eligible(ev: GameEvent, s: LifeState): boolean {
+  if (s.seen[ev.id] || s.pending.includes(ev.id)) return false;
   if (s.age < ev.minAge || s.age > ev.maxAge) return false;
+  if (ev.countries && !ev.countries.includes(s.country)) return false;
   const jail = inPrison(s);
   if (ev.prison === true ? !jail : ev.prison === 'any' ? false : jail) return false;
-  if (ev.once && s.seen[ev.id]) return false;
-  if (s.pending.includes(ev.id)) return false;
   if (ev.cond && !ev.cond(s)) return false;
   return eventWeight(ev, s) > 0;
 }
@@ -145,9 +143,9 @@ function rollOutcome(outcomes: Outcome[], s: LifeState, rng: Rng): number {
 
 /* ---------------- effects ---------------- */
 
-function newPerson(s: LifeState, rng: Rng, gender?: Gender): { name: string; gender: Gender; love: number } {
+function newPerson(s: LifeState, rng: Rng, gender?: Gender) {
   const g: Gender = gender ?? (s.gender === 'm' ? 'f' : 'm');
-  return { name: randomName(langOf(s), g, rng.next()), gender: g, love: rng.int(55, 80) };
+  return { name: randomName(s.country, g, rng.next()), gender: g, love: rng.int(55, 80) };
 }
 
 function give(s: LifeState, id: string) {
@@ -165,7 +163,7 @@ function take(s: LifeState, id: string) {
 export function sendToPrison(s: LifeState, years: number, rng: Rng) {
   if (years <= 0) return;
   if (!inPrison(s)) s.inv = Inv.confiscate(s.inv);
-  s.prison.yearsLeft += years;
+  s.prison.monthsLeft += Math.round(years * 12);
   s.prison.convictions += 1;
   if (s.career) s.lastCareer = s.career;
   s.career = null;
@@ -174,17 +172,28 @@ export function sendToPrison(s: LifeState, years: number, rng: Rng) {
   if (s.rel.partner && rng.chance(s.rel.married ? 0.35 : 0.6)) {
     line(s, 'partner_left', { partner: s.rel.partner.name });
     s.rel.partner = null;
-    if (s.rel.married) s.rel.married = false;
+    s.rel.married = false;
     s.rel.exes += 1;
     take(s, 'ring');
   }
 }
 
 function releaseFromPrison(s: LifeState) {
-  s.prison.yearsLeft = 0;
+  s.prison.monthsLeft = 0;
   s.inv = Inv.release(s.inv);
   s.flags.ex_con = 1;
   line(s, 'released');
+}
+
+function setCareer(s: LifeState, c: PathId | null) {
+  if (s.career) s.lastCareer = s.career;
+  s.career = c;
+  s.careerYears = 0;
+  s.careerLevel = 0;
+  if (c) {
+    s.lastCareer = c;
+    s.pathScores[c] = (s.pathScores[c] ?? 0) + 5;
+  }
 }
 
 export function applyEffect(s: LifeState, fx: Effect | undefined, rng: Rng) {
@@ -204,17 +213,8 @@ export function applyEffect(s: LifeState, fx: Effect | undefined, rng: Rng) {
   });
   if (fx.education) s.education = fx.education;
   if (fx.home !== undefined) s.hasHome = fx.home;
-  if (fx.path) for (const [p, v] of Object.entries(fx.path)) s.pathScores[p as keyof typeof s.pathScores] = (s.pathScores[p as keyof typeof s.pathScores] ?? 0) + (v ?? 0);
-  if (fx.career !== undefined) {
-    if (s.career) s.lastCareer = s.career;
-    s.career = fx.career;
-    s.careerYears = 0;
-    s.careerLevel = 0;
-    if (fx.career) {
-      s.lastCareer = fx.career;
-      s.pathScores[fx.career] = (s.pathScores[fx.career] ?? 0) + 5;
-    }
-  }
+  if (fx.path) for (const [p, v] of Object.entries(fx.path)) s.pathScores[p as PathId] = (s.pathScores[p as PathId] ?? 0) + (v ?? 0);
+  if (fx.career !== undefined) setCareer(s, fx.career);
   if (fx.careerLevel) s.careerLevel = Math.max(0, s.careerLevel + fx.careerLevel);
   if (fx.friends) s.rel.friends = Math.max(0, s.rel.friends + fx.friends);
   if (fx.partner) {
@@ -273,6 +273,7 @@ export function die(s: LifeState, cause: DeathCause) {
   line(s, `death_${cause}`);
 }
 
+/** Yearly chance to die, checked on the birthday. */
 export function mortality(s: LifeState): number {
   if (s.age >= MAX_AGE) return 1;
   const base = s.age < 5 ? 0.0015 : 0.0004 * Math.exp(0.09 * (s.age - 30));
@@ -294,20 +295,40 @@ function naturalCause(s: LifeState, rng: Rng): DeathCause {
   return rng.weighted(causes, (c) => c[1])?.[0] ?? 'illness';
 }
 
-/* ---------------- the yearly step ---------------- */
+/* ---------------- time ---------------- */
 
-/** Turn the page: one year passes. Requires all pending choices to be made. */
-export function advanceYear(s0: LifeState): LifeState {
-  if (!s0.alive) return s0;
-  if (s0.pending.length) throw new Error('Resolve pending events first');
-  const s = clone(s0);
-  const rng = new Rng(s.seed);
+/** Chance that something happens in a given month. */
+function eventChance(s: LifeState): number {
+  if (s.age < 3) return 0.08;
+  if (s.age < 6) return 0.15;
+  return inPrison(s) ? 0.2 : 0.3;
+}
+
+function monthOfLife(s: LifeState, rng: Rng) {
+  // Money flows monthly.
+  if (!inPrison(s)) {
+    if (s.career) s.money += Math.round(salaryOf(s.career, s.careerLevel) / 12);
+    else if (flag(s, 'retired')) s.money += 1000;
+    if (s.age >= 18 && flag(s, 'left_home')) s.money -= Math.round((9000 + 3000 * s.rel.children.length - (s.hasHome ? 0 : 6000)) / 12);
+    if (s.money < -60000 && s.hasHome) {
+      s.hasHome = false;
+      line(s, 'bankrupt');
+      s.stats.happiness = clamp(s.stats.happiness - 15);
+      if (!s.career) s.pathScores.homeless = (s.pathScores.homeless ?? 0) + 10;
+    }
+  } else {
+    s.prison.monthsLeft -= 1;
+    s.prison.totalMonths += 1;
+    if (s.prison.monthsLeft <= 0) releaseFromPrison(s);
+  }
+}
+
+function birthday(s: LifeState, rng: Rng) {
   s.age += 1;
   page(s);
-
   // Body and mind drift with age and habits.
   if (s.age >= 50) s.stats.health = clamp(s.stats.health - rng.int(0, 2) - (s.age > 70 ? 1 : 0));
-  else if (s.stats.health < 75) s.stats.health = clamp(s.stats.health + 2); // young bodies heal
+  else if (s.stats.health < 75) s.stats.health = clamp(s.stats.health + 2);
   if (s.age >= 40 && rng.chance(0.3)) s.stats.looks = clamp(s.stats.looks - 1);
   if (flag(s, 'smoker')) s.stats.health = clamp(s.stats.health - 1);
   if (flag(s, 'drinker')) s.stats.health = clamp(s.stats.health - 1);
@@ -316,17 +337,25 @@ export function advanceYear(s0: LifeState): LifeState {
   s.stats.happiness = clamp(s.stats.happiness + Math.sign(55 - s.stats.happiness));
 
   if (inPrison(s)) {
-    s.prison.yearsLeft -= 1;
-    s.prison.totalYears += 1;
     s.stats.happiness = clamp(s.stats.happiness - 3);
-    if (s.prison.yearsLeft <= 0) releaseFromPrison(s);
-    else line(s, 'prison_year', { left: s.prison.yearsLeft });
-  } else {
-    yearOfWork(s, rng);
+    line(s, 'prison_year', { left: Math.ceil(s.prison.monthsLeft / 12) });
+  } else if (s.career) {
+    const def = CAREERS[s.career];
+    s.careerYears += 1;
+    s.stats.happiness = clamp(s.stats.happiness - Math.floor(def.stress / 2));
+    if (s.careerYears % 5 === 0) line(s, 'salary', { amount: salaryOf(s.career, s.careerLevel) });
+    if (def.illegal && rng.chance(0.07 + s.careerLevel * 0.01)) {
+      line(s, 'arrested_career');
+      sendToPrison(s, rng.int(2, 8), rng);
+    } else if (s.age >= 65 && s.career !== 'mafia' && rng.chance(0.4)) {
+      s.career = null;
+      s.flags.retired = 1;
+      line(s, 'retire');
+    }
   }
 
   // Parents grow old.
-  if (s.rel.parentsAlive > 0 && s.age > 25 && rng.chance(0.012 * (s.age - 20) / 5)) {
+  if (s.rel.parentsAlive > 0 && s.age > 25 && rng.chance((0.012 * (s.age - 20)) / 5)) {
     s.rel.parentsAlive -= 1;
     s.stats.happiness = clamp(s.stats.happiness - 10);
     line(s, 'parent_died');
@@ -342,69 +371,57 @@ export function advanceYear(s0: LifeState): LifeState {
     }
   }
 
-  // Natural death.
   if (s.stats.health <= 0 || rng.chance(mortality(s))) {
     die(s, s.age >= MAX_AGE ? 'old_age' : naturalCause(s, rng));
-    s.seed = rng.seed;
-    return s;
+    return;
   }
+  line(s, s.age < 13 ? 'bday_child' : s.age < 20 ? 'bday_teen' : s.age < 60 ? 'bday_adult' : 'bday_old', { age: s.age });
+}
 
-  pickEvents(s, rng);
-  if (!page(s).entries.length && !s.pending.length) line(s, 'quiet_year');
+function pickEvent(s: LifeState, rng: Rng): boolean {
+  const pool = EVENTS.filter((e) => eligible(e, s));
+  const ev = rng.weighted(pool, (e) => eventWeight(e, s));
+  if (!ev) return false;
+  s.seen[ev.id] = 1;
+  if (ev.auto && !ev.choices?.length) {
+    const o = rollOutcome(ev.auto, s, rng);
+    page(s).entries.push({ e: ev.id, o, p: params(s), m: s.month });
+    applyEffect(s, ev.auto[o].fx, rng);
+  } else {
+    s.pending.push(ev.id);
+  }
+  return true;
+}
+
+/**
+ * Turn the page. Time moves month by month; quiet months pass by themselves.
+ * Stops when something happens (an event, a choice to make), on the birthday, or at death.
+ */
+export function advance(s0: LifeState): LifeState {
+  if (!s0.alive) return s0;
+  if (s0.pending.length) throw new Error('Resolve pending events first');
+  const s = clone(s0);
+  const rng = new Rng(s.seed);
+  for (let i = 0; i < 12 && s.alive; i++) {
+    const before = page(s).entries.length;
+    s.month = (s.month + 1) % 12;
+    s.t += 1;
+    monthOfLife(s, rng);
+    if (s.month === s.birthMonth) {
+      birthday(s, rng);
+      if (!s.alive) break;
+      if (rng.chance(eventChance(s))) pickEvent(s, rng);
+      break;
+    }
+    if (rng.chance(eventChance(s)) && pickEvent(s, rng)) break;
+    if (page(s).entries.length > before) break; // a line was written (release, bankruptcy...)
+  }
   s.seed = rng.seed;
   return s;
 }
 
-function yearOfWork(s: LifeState, rng: Rng) {
-  if (s.career) {
-    const def = CAREERS[s.career];
-    const pay = salaryOf(s.career, s.careerLevel);
-    s.money += pay;
-    s.careerYears += 1;
-    s.stats.happiness = clamp(s.stats.happiness - Math.floor(def.stress / 2));
-    if (pay > 0 && s.careerYears % 5 === 0) line(s, 'salary', { amount: pay });
-    if (def.illegal && rng.chance(0.07 + (s.careerLevel * 0.01))) {
-      line(s, 'arrested_career');
-      sendToPrison(s, rng.int(2, 8), rng);
-      return;
-    }
-    if (s.age >= 65 && s.career !== 'mafia' && rng.chance(0.4)) {
-      s.career = null;
-      s.flags.retired = 1;
-      line(s, 'retire');
-    }
-  } else if (flag(s, 'retired')) {
-    s.money += 12000;
-  }
-  // Cost of living for adults who left home.
-  if (s.age >= 18 && flag(s, 'left_home')) {
-    s.money -= 9000 + 3000 * s.rel.children.length + (s.hasHome ? 0 : -6000);
-  }
-  if (s.money < -60000 && s.hasHome) {
-    s.hasHome = false;
-    line(s, 'bankrupt');
-    s.stats.happiness = clamp(s.stats.happiness - 15);
-    if (!s.career) s.pathScores.homeless = (s.pathScores.homeless ?? 0) + 10;
-  }
-}
-
-function pickEvents(s: LifeState, rng: Rng) {
-  const r = rng.next();
-  const count = s.age <= 2 ? 1 : r < 0.45 ? 1 : r < 0.92 ? 2 : 3;
-  for (let i = 0; i < count && s.alive; i++) {
-    const pool = EVENTS.filter((e) => eligible(e, s));
-    const ev = rng.weighted(pool, (e) => eventWeight(e, s));
-    if (!ev) break;
-    s.seen[ev.id] = (s.seen[ev.id] ?? 0) + 1;
-    if (ev.auto && !ev.choices?.length) {
-      const o = rollOutcome(ev.auto, s, rng);
-      page(s).entries.push({ e: ev.id, o, p: params(s) });
-      applyEffect(s, ev.auto[o].fx, rng);
-    } else {
-      s.pending.push(ev.id);
-    }
-  }
-}
+/** @deprecated kept for tests: one call = one page turn. */
+export const advanceYear = advance;
 
 /** The player picks a choice (by its original index) for the first pending event. */
 export function choose(s0: LifeState, choiceIndex: number): LifeState {
@@ -416,9 +433,8 @@ export function choose(s0: LifeState, choiceIndex: number): LifeState {
   const rng = new Rng(s.seed);
   s.pending.shift();
   const o = rollOutcome(choice.outcomes, s, rng);
-  page(s).entries.push({ e: ev.id, c: choiceIndex, o, p: params(s) });
+  page(s).entries.push({ e: ev.id, c: choiceIndex, o, p: params(s), m: s.month });
   applyEffect(s, choice.outcomes[o].fx, rng);
-  // Drop pending events that no longer make sense (e.g. hero got jailed or died).
   s.pending = s.pending.filter((id) => {
     const e = EVENT_MAP[id];
     return e && (e.prison === 'any' || !!e.prison === inPrison(s));
@@ -427,17 +443,54 @@ export function choose(s0: LifeState, choiceIndex: number): LifeState {
   return s;
 }
 
-/** Convenience for tests/simulations: picks random available choices until the life ends. */
-export function autoplay(s: LifeState, pick: (n: number) => number = () => 0, maxSteps = 2000): LifeState {
+/* ---------------- job search (an action, not an event) ---------------- */
+
+export function canLookForJob(s: LifeState): boolean {
+  return s.alive && !inPrison(s) && s.age >= 16 && !s.flags.student && !s.pending.length;
+}
+
+/** Applying takes the rest of the month: one try per month. */
+export function jobTriedThisMonth(s: LifeState): boolean {
+  return s.flags.job_try_t === s.t + 1;
+}
+
+export function applyForJob(s0: LifeState, jobId: string): { state: LifeState; hired: boolean } {
+  const job = JOBS.find((j) => j.id === jobId);
+  if (!job || !canLookForJob(s0) || jobTriedThisMonth(s0) || (job.req && !job.req(s0))) return { state: s0, hired: false };
+  const s = clone(s0);
+  const rng = new Rng(s.seed);
+  s.flags.job_try_t = s.t + 1;
+  const hired = rng.chance(job.chance(s));
+  if (hired) {
+    setCareer(s, job.career);
+    applyEffect(s, job.fx, rng);
+    if (job.career !== 'thief') s.flags.left_home = s.age >= 18 ? 1 : s.flags.left_home ?? 0;
+    line(s, 'job_got', { job: job.career });
+  } else {
+    line(s, 'job_rejected', { job: job.career });
+    s.stats.happiness = clamp(s.stats.happiness - 2);
+  }
+  s.seed = rng.seed;
+  return { state: s, hired };
+}
+
+export function quitJob(s0: LifeState): LifeState {
+  if (!s0.career || inPrison(s0)) return s0;
+  const s = clone(s0);
+  line(s, 'job_quit', { job: s.career! });
+  setCareer(s, null);
+  return s;
+}
+
+/** Convenience for tests/simulations: picks choices until the life ends. */
+export function autoplay(s: LifeState, pick: (n: number) => number = () => 0, maxSteps = 5000): LifeState {
   let cur = s;
   for (let i = 0; i < maxSteps && cur.alive; i++) {
     if (cur.pending.length) {
       const ev = currentEvent(cur)!;
       const vis = visibleChoices(cur, ev);
       cur = choose(cur, vis[pick(vis.length) % vis.length].index);
-    } else cur = advanceYear(cur);
+    } else cur = advance(cur);
   }
   return cur;
 }
-
-export { item as itemDef };

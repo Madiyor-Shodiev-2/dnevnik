@@ -1,13 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CAREERS } from '../../content/careers';
+import { localizeMoney, money } from '../../content/countries';
 import { g } from '../../engine/endings';
 import { capacity } from '../../engine/inventory';
-import { choiceAvailable, currentEvent, hasItem, inPrison } from '../../engine/life';
+import { canLookForJob, choiceAvailable, currentEvent, hasItem, inPrison } from '../../engine/life';
 import { LifeState, STAT_KEYS } from '../../engine/types';
 import { fmt } from '../../i18n/lang';
 import { FadeIn, Header, PaperButton, StatBar } from '../components';
-import { itemName, renderEntry, useT } from '../i18n';
+import { monthName } from '../../i18n/ui';
+import { itemName, renderEntry, useT, yearsText } from '../i18n';
 import { C, hand, serif } from '../theme';
 
 interface Props {
@@ -15,10 +17,11 @@ interface Props {
   onChoose: (index: number) => void;
   onNext: () => void;
   onInventory: () => void;
+  onJobs: () => void;
   onMenu: () => void;
 }
 
-export function DiaryScreen({ life, onChoose, onNext, onInventory, onMenu }: Props) {
+export function DiaryScreen({ life, onChoose, onNext, onInventory, onJobs, onMenu }: Props) {
   const { t, lang } = useT();
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [showStats, setShowStats] = useState(false);
@@ -32,7 +35,7 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onMenu }: Pro
   }, [life.age, life.pending.length, life.diary[life.diary.length - 1]?.entries.length]);
 
   const job = inPrison(life)
-    ? t('prison', { left: life.prison.yearsLeft })
+    ? t('prison', { left: yearsText(Math.ceil(life.prison.monthsLeft / 12), lang) })
     : life.career
       ? g(CAREERS[life.career].name, lang, life.gender)
       : life.flags.student
@@ -44,7 +47,7 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onMenu }: Pro
   return (
     <View style={{ flex: 1 }}>
       <Header
-        title={`${life.name} · ${t('ageShort', { age: life.age })}`}
+        title={`${life.name} · ${t('ageShort', { age: life.age })} · ${monthName(lang, life.month)}`}
         onBack={onMenu}
         backLabel="☰"
         right={
@@ -55,7 +58,7 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onMenu }: Pro
       />
       <Pressable onPress={() => setShowStats((x) => !x)} style={st.statsBox}>
         <View style={st.statsRow}>
-          <Text style={st.meta}>💵 ${life.money.toLocaleString('en-US')}</Text>
+          <Text style={st.meta}>💵 {money(life.money, life.country)}</Text>
           <Text style={st.meta}>💼 {job}</Text>
           <Text style={st.meta}>{showStats ? '▴' : '▾'}</Text>
         </View>
@@ -76,11 +79,13 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onMenu }: Pro
       <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={st.pages}>
         {pages.map((p) => (
           <View key={p.age} style={st.page}>
-            <Text style={st.ageTitle}>{t('age', { age: p.age })}</Text>
+            <Text style={st.ageTitle}>{lang === 'ru' ? yearsText(p.age, lang) : t('age', { age: p.age })}</Text>
             {p.entries.map((e, i) => {
-              const r = renderEntry(e, lang, life.gender);
+              const r = renderEntry(e, lang, life.gender, life.country);
+              const showMonth = r.month !== undefined && r.month !== (i > 0 ? p.entries[i - 1].m : undefined);
               return (
                 <FadeIn key={i} delay={i * 80}>
+                  {showMonth && <Text style={st.month}>{monthName(lang, r.month!)}</Text>}
                   {r.event && <Text style={st.event}>{r.event}</Text>}
                   {r.choice && <Text style={st.choice}>— {r.choice}</Text>}
                   {r.outcome && <Text style={st.outcome}>{r.outcome}</Text>}
@@ -95,17 +100,20 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onMenu }: Pro
       <View style={st.bottom}>
         {ev ? (
           <FadeIn key={ev.id + life.age}>
-            <Text style={st.question}>{fmt(g(ev.text, lang, life.gender), { partner: life.rel.partner?.name ?? '', child: life.rel.children.at(-1)?.name ?? '', name: life.name })}</Text>
+            <Text style={st.question}>{localizeMoney(fmt(g(ev.text, lang, life.gender), { partner: life.rel.partner?.name ?? '', child: life.rel.children.at(-1)?.name ?? '', name: life.name }), life.country)}</Text>
             {(ev.choices ?? []).map((c, i) => {
               const ok = choiceAvailable(c, life);
               // Choices that need an item are shown greyed out, so the inventory matters.
               if (!ok && !(c.item && (!c.req || c.req(life)) && !hasItem(life, c.item))) return null;
-              const label = fmt(g(c.text, lang, life.gender), { partner: life.rel.partner?.name ?? '' });
+              const label = localizeMoney(fmt(g(c.text, lang, life.gender), { partner: life.rel.partner?.name ?? '' }), life.country);
               return <PaperButton key={i} kind="choice" disabled={!ok} label={ok ? label : `${label}  (${t('needs')}: ${itemName(c.item!, lang)})`} onPress={() => onChoose(i)} />;
             })}
           </FadeIn>
         ) : life.alive ? (
-          <PaperButton label={`${t('nextYear')}  →`} onPress={onNext} />
+          <View>
+            <PaperButton label={`${t('nextYear')}  →`} onPress={onNext} />
+            {canLookForJob(life) && <PaperButton kind="ghost" label={`💼  ${t('jobs')}`} onPress={onJobs} />}
+          </View>
         ) : null}
       </View>
     </View>
@@ -119,6 +127,7 @@ const st = StyleSheet.create({
   meta: { fontFamily: serif, fontSize: 13, color: C.inkSoft, marginTop: 2 },
   pages: { padding: 18, paddingBottom: 30 },
   page: { marginBottom: 18, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: C.line, borderStyle: 'dashed' },
+  month: { fontFamily: serif, fontSize: 12, color: C.accentSoft, textTransform: 'uppercase', letterSpacing: 1, marginTop: 6 },
   ageTitle: { fontFamily: hand, fontSize: 24, color: C.accent, marginBottom: 6 },
   event: { fontFamily: hand, fontSize: 18, color: C.ink, lineHeight: 26 },
   choice: { fontFamily: hand, fontSize: 16, color: C.inkSoft, fontStyle: 'italic', marginLeft: 10, marginTop: 2 },

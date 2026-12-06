@@ -1,6 +1,7 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { ACHIEVEMENTS, Profile } from '../../engine/achievements';
+import { txt } from '../../i18n/lang';
 import { Header } from '../components';
 import { useT } from '../i18n';
 import { C, hand, serif } from '../theme';
@@ -21,8 +22,8 @@ export function AchievementsScreen({ profile, onBack }: { profile: Profile; onBa
             <View style={[st.row, !got && { opacity: 0.45 }]}>
               <Text style={st.icon}>{got ? a.icon : '🔒'}</Text>
               <View style={{ flex: 1 }}>
-                <Text style={st.title}>{a.title[lang]}</Text>
-                <Text style={st.desc}>{a.desc[lang]}</Text>
+                <Text style={st.title}>{txt(a.title, lang)}</Text>
+                <Text style={st.desc}>{txt(a.desc, lang)}</Text>
               </View>
             </View>
           );

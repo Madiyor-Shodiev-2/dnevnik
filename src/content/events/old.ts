@@ -19,7 +19,7 @@ export const OLD_AGE = [
     ],
   }),
   ev({
-    id: 'old_will', minAge: 65, maxAge: 100, once: true, cond: (s) => s.money > 10000,
+    id: 'old_will', minAge: 65, maxAge: 100, cond: (s) => s.money > 10000,
     text: L3('Time to write a will.', 'Пора написать завещание.', 'Vasiyatnoma yozish vaqti keldi.'),
     choices: [
       c(L3('Everything to family', 'Всё семье', 'Hammasini oilaga'), [o(L3('Fair and simple.', 'Честно и просто.', 'Adolatli va oddiy.'), { stats: { morality: 3 } })]),

@@ -76,6 +76,11 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   a('special_3', '✨', l('Rare lives', 'Редкие жизни', 'Noyob hayotlar'), l('Discover 3 special endings.', 'Откройте 3 особые концовки.', '3 ta maxsus yakunni oching.'), { meta: (p) => Object.keys(p.endings).filter((k) => k.startsWith('special.')).length >= 3 }),
 ];
 
+for (const a of ACHIEVEMENTS) {
+  a.title.k = `ach.${a.id}.title`;
+  a.desc.k = `ach.${a.id}.desc`;
+}
+
 export const ACHIEVEMENT_MAP: Record<string, AchievementDef> = Object.fromEntries(ACHIEVEMENTS.map((x) => [x.id, x]));
 
 /** Returns ids newly unlocked by this state and records them in the state & profile copies. */

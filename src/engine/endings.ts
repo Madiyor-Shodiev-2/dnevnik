@@ -1,5 +1,5 @@
 import type { Lang } from '../i18n/lang';
-import { fmt } from '../i18n/lang';
+import { fmt, txt } from '../i18n/lang';
 import { CAREERS } from '../content/careers';
 import { CAUSE_TEXT, LEGACY_ADJ, LEGACY_EPILOGUE, PATH_EPILOGUE, SPECIAL_ENDINGS } from '../content/endingTexts';
 import type { DeathCause, Gender, GL, Legacy, LifeState, PathId } from './types';
@@ -14,7 +14,7 @@ export const COMBO_ENDINGS = PATHS.length * DEATH_CAUSES.length * LEGACIES.lengt
 export const TOTAL_ENDINGS = COMBO_ENDINGS + SPECIAL_ENDINGS.length;
 
 export function g(text: GL, lang: Lang, gender: Gender): string {
-  return lang === 'ru' && gender === 'f' && text.ruF ? text.ruF : text[lang];
+  return txt(text, lang, gender);
 }
 
 export function finalPath(s: LifeState): PathId {
@@ -79,7 +79,12 @@ export function endingTitle(id: string, lang: Lang, gender: Gender): string {
   const adj = g(LEGACY_ADJ[p.legacy], lang, gender);
   const noun = g(CAREERS[p.path].name, lang, gender);
   const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
-  const title = lang === 'en' ? `The ${cap(adj)} ${noun}` : `${adj} ${noun.toLowerCase()}`;
+  let title: string;
+  if (lang === 'en') title = `The ${cap(adj)} ${noun}`;
+  // Romance languages: noun first, adjective after ("El médico olvidado").
+  else if (lang === 'es' || lang === 'pt' || lang === 'fr') title = `${noun} ${adj.toLowerCase()}`;
+  else if (lang === 'de') title = `${adj} ${noun}`;
+  else title = `${adj} ${noun.toLowerCase()}`;
   return title.charAt(0).toUpperCase() + title.slice(1);
 }
 

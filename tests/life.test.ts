@@ -4,11 +4,13 @@ import { COMBO_ENDINGS, endingSubtitle, endingTitle, TOTAL_ENDINGS } from '../sr
 import { makeChoice, nextYear } from '../src/engine/game';
 import { advanceYear, choose, createLife, currentEvent, visibleChoices } from '../src/engine/life';
 import { Rng } from '../src/engine/rng';
-import { DEATH_CAUSES, LEGACIES, PATHS } from '../src/engine/types';
+import { COUNTRIES, DEATH_CAUSES, LEGACIES, PATHS } from '../src/engine/types';
+import { applyForJob, quitJob } from '../src/engine/life';
+import { money, localizeMoney } from '../src/content/countries';
 
 function playLife(seed: number, profile: Profile) {
   const pick = new Rng(seed * 7 + 1);
-  let s = createLife({ name: 'Test', gender: seed % 2 ? 'm' : 'f', seed, lang: (['en', 'ru', 'uz'] as const)[seed % 3] });
+  let s = createLife({ name: 'Test', gender: seed % 2 ? 'm' : 'f', seed, country: COUNTRIES[seed % COUNTRIES.length] });
   let p = profile;
   let ending = null;
   for (let i = 0; i < 3000 && s.alive; i++) {
@@ -32,12 +34,46 @@ describe('life engine', () => {
   });
 
   it('refuses to turn the page while a choice is pending', () => {
-    let s = createLife({ name: 'A', gender: 'm', seed: 1, lang: 'en' });
+    let s = createLife({ name: 'A', gender: 'm', seed: 1, country: 'uz' });
     while (!s.pending.length && s.alive) s = advanceYear(s);
     expect(() => advanceYear(s)).toThrow();
     const ev = currentEvent(s)!;
     s = choose(s, visibleChoices(s, ev)[0].index);
     expect(s.diary.at(-1)!.entries.some((e) => 'e' in e && e.e === ev.id)).toBe(true);
+  });
+
+  it('events never repeat within one life and time moves by months', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const { s } = playLife(seed, emptyProfile());
+      const ids = s.diary.flatMap((p) => p.entries).filter((e) => 'e' in e).map((e) => (e as { e: string }).e);
+      expect(new Set(ids).size, `seed ${seed}`).toBe(ids.length);
+      expect(s.t).toBeGreaterThanOrEqual(s.age * 12);
+      expect(s.month).toBeGreaterThanOrEqual(0);
+      expect(s.month).toBeLessThan(12);
+    }
+  });
+
+  it('job search is an action: one try per month, needs requirements', () => {
+    let s = createLife({ name: 'J', gender: 'f', seed: 7, country: 'de' });
+    while (s.age < 18 || s.pending.length) s = s.pending.length ? choose(s, visibleChoices(s, currentEvent(s)!)[0].index) : advanceYear(s);
+    s = { ...s, flags: { ...s.flags, student: 0 }, career: null };
+    const noDegree = applyForJob(s, 'hospital');
+    expect(noDegree.hired).toBe(false);
+    expect(noDegree.state).toBe(s);
+    const r = applyForJob(s, 'factory');
+    const again = applyForJob(r.state, 'farm');
+    expect(again.state).toBe(r.state);
+    if (r.hired) {
+      expect(r.state.career).toBe('worker');
+      expect(quitJob(r.state).career).toBeNull();
+    }
+  });
+
+  it('money is shown in the local currency', () => {
+    expect(money(1000, 'us')).toBe('$1,000');
+    expect(money(1000, 'uz')).toBe("2 800 000 so'm");
+    expect(money(1000, 'ru')).toBe('30 000 ₽');
+    expect(localizeMoney('A ticket costs $5.', 'uz')).toBe("A ticket costs 14 000 so'm.");
   });
 
   it('300 random lives all end by 100 and produce many different endings', () => {

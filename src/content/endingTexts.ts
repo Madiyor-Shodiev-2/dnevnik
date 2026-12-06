@@ -92,7 +92,7 @@ const sp = (id: string, title: GL, text: GL, check: (s: LifeState) => boolean): 
 export const SPECIAL_ENDINGS: SpecialEnding[] = [
   sp('special.short_life', g('A short story', 'Короткая история', 'Qisqa hikoya'), g('The diary ends before it really began.', 'Дневник закончился, едва начавшись.', 'Kundalik boshlanar-boshlanmas tugadi.'), (s) => (s.death?.age ?? 99) < 16),
   sp('special.centenarian', g('A full century', 'Целый век', "To'liq bir asr"), g('One hundred years, every page filled.', 'Сто лет, исписана каждая страница.', "Yuz yil, har bir sahifa to'ldirilgan."), (s) => s.age >= 100),
-  sp('special.lifer', g('Life behind bars', 'Жизнь за решёткой', 'Panjara ortidagi hayot'), g('More than twenty years of life were spent in a cell.', 'Больше двадцати лет жизни прошли в камере.', "Hayotning yigirma yildan ortig'i kamerada o'tdi."), (s) => s.prison.totalYears >= 20),
+  sp('special.lifer', g('Life behind bars', 'Жизнь за решёткой', 'Panjara ortidagi hayot'), g('More than twenty years of life were spent in a cell.', 'Больше двадцати лет жизни прошли в камере.', "Hayotning yigirma yildan ortig'i kamerada o'tdi."), (s) => s.prison.totalMonths >= 240),
   sp('special.saint', g('Almost a saint', 'Почти святой', 'Deyarli avliyo', 'Почти святая'), g('Not one dark stain on the conscience.', 'Ни одного тёмного пятна на совести.', "Vijdonda birorta ham qora dog' yo'q."), (s) => s.stats.morality >= 95),
   sp('special.heartbreaker', g('Heartbreaker', 'Сердцеед', 'Yurak o\'g\'risi', 'Сердцеедка'), g('Ten or more loves, and every one of them remembered differently.', 'Десять и больше романов, и каждый помнится по-своему.', "O'ntadan ortiq muhabbat, har biri o'zgacha esda qolgan."), (s) => s.rel.lovers >= 10),
   sp('special.big_family', g('A big family', 'Большая семья', 'Katta oila'), g('Five children and a table that was never empty.', 'Пятеро детей и стол, который никогда не пустовал.', "Besh farzand va hech qachon bo'sh qolmagan dasturxon."), (s) => s.rel.children.length >= 5),
@@ -103,3 +103,12 @@ export const SPECIAL_ENDINGS: SpecialEnding[] = [
   sp('special.prison_to_power', g('From prison to power', 'Из тюрьмы во власть', 'Qamoqdan hokimiyatga'), g('A former convict who ended up running things.', 'Бывший заключённый, который в итоге стал у руля.', "Oxir-oqibat boshqaruvga kelgan sobiq mahbus.", 'Бывшая заключённая, которая в итоге стала у руля.'), (s) => !!s.flags.ex_con && (s.career === 'politician' || s.lastCareer === 'politician')),
   sp('special.true_love', g('One love for life', 'Одна любовь на всю жизнь', 'Bir umrlik muhabbat'), g('Married once, and never regretted it.', 'Один брак и ни одного сожаления.', "Bir marta turmush qurdi va hech qachon afsuslanmadi."), (s) => s.rel.marriages === 1 && s.rel.married && s.rel.exes === 0 && s.age >= 60),
 ];
+
+for (const [k, v] of Object.entries(LEGACY_ADJ)) v.k = `legacy.${k}`;
+for (const [k, v] of Object.entries(CAUSE_TEXT)) v.k = `cause.${k}`;
+for (const [k, v] of Object.entries(LEGACY_EPILOGUE)) v.k = `epi.legacy.${k}`;
+for (const [k, v] of Object.entries(PATH_EPILOGUE)) v.k = `epi.path.${k}`;
+for (const e of SPECIAL_ENDINGS) {
+  e.title.k = `${e.id}.title`;
+  e.text.k = `${e.id}.text`;
+}

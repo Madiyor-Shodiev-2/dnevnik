@@ -3,8 +3,11 @@ export type { L };
 
 export type Gender = 'm' | 'f';
 
-/** Text that can differ by the hero's gender (Russian verbs/nouns). `ruF` overrides `ru` for women. */
-export type GL = L & { ruF?: string };
+export const COUNTRIES = ['us', 'ru', 'uz', 'tr', 'de', 'br', 'es', 'fr'] as const;
+export type CountryId = (typeof COUNTRIES)[number];
+
+/** Text that can differ by the hero's gender: `ruF` (Russian) or `<key>.f` in translation tables. */
+export type GL = L;
 
 export type StatKey = 'health' | 'happiness' | 'smarts' | 'looks' | 'morality';
 export type Stats = Record<StatKey, number>;
@@ -48,8 +51,8 @@ export interface Relationships {
 }
 
 export interface Prison {
-  yearsLeft: number;
-  totalYears: number;
+  monthsLeft: number;
+  totalMonths: number;
   convictions: number;
 }
 
@@ -74,13 +77,15 @@ export interface InventoryState {
 /* ---------- Diary ---------- */
 
 export type DiaryEntry =
-  | { e: string; c?: number; o?: number; p?: Params }
-  | { k: string; p?: Params };
+  | { e: string; c?: number; o?: number; p?: Params; m?: number }
+  | { k: string; p?: Params; m?: number };
 
 export interface DiaryYear {
   age: number;
   entries: DiaryEntry[];
 }
+
+/** Entries carry the month they happened in (m, 0..11). */
 
 /* ---------- Life state (the save file) ---------- */
 
@@ -89,7 +94,13 @@ export interface LifeState {
   seed: number;
   name: string;
   gender: Gender;
+  country: CountryId;
   age: number;
+  /** Current month 0..11 (0 = January). */
+  month: number;
+  birthMonth: number;
+  /** Months lived. */
+  t: number;
   alive: boolean;
   stats: Stats;
   money: number;
@@ -167,7 +178,8 @@ export interface GameEvent {
   minAge: number;
   maxAge: number;
   weight?: number | ((s: LifeState) => number);
-  once?: boolean;
+  /** Only in these birth countries. */
+  countries?: CountryId[];
   /** true: only in prison. false/undefined: only outside. 'any': both. */
   prison?: boolean | 'any';
   cond?: (s: LifeState) => boolean;

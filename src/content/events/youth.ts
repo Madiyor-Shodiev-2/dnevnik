@@ -2,7 +2,7 @@ import { c, ev, L3, o } from './dsl';
 
 export const YOUTH = [
   ev({
-    id: 'teen_phone', minAge: 11, maxAge: 15, once: true,
+    id: 'teen_phone', minAge: 11, maxAge: 15,
     text: L3('Everyone in class has a phone except me.', 'У всех в классе есть телефон, кроме меня.', 'Sinfda mendan boshqa hammada telefon bor.'),
     choices: [
       c(L3('Ask parents for one', 'Попросить у родителей', 'Ota-onamdan so\'rash'), [
@@ -35,7 +35,7 @@ export const YOUTH = [
     ],
   }),
   ev({
-    id: 'teen_crush', minAge: 13, maxAge: 17, once: true,
+    id: 'teen_crush', minAge: 13, maxAge: 17,
     text: L3('I can\'t stop looking at someone in my class.', 'Я не могу перестать смотреть на одного человека из класса.', 'Sinfimdagi bir odamga qarashdan o\'zimni to\'xtata olmayapman.'),
     choices: [
       c(L3('Write a love letter', 'Написать любовное письмо', 'Sevgi maktubi yozish'), [
@@ -69,7 +69,7 @@ export const YOUTH = [
     ],
   }),
   ev({
-    id: 'final_exams', minAge: 17, maxAge: 18, once: true, cond: (s) => s.education === 'school',
+    id: 'final_exams', minAge: 17, maxAge: 18, cond: (s) => s.education === 'school',
     text: L3('Final exams. Then: university, work, or the army?', 'Выпускные экзамены. А дальше университет, работа или армия?', 'Bitiruv imtihonlari. Keyin universitet, ish yoki armiya?'),
     choices: [
       c(L3('Apply to university', 'Поступать в университет', 'Universitetga hujjat topshirish'), [
@@ -82,19 +82,19 @@ export const YOUTH = [
     ],
   }),
   ev({
-    id: 'university_years', minAge: 18, maxAge: 24, once: true, cond: (s) => !!s.flags.student,
+    id: 'university_years', minAge: 18, maxAge: 24, cond: (s) => !!s.flags.student,
     text: L3('University. What do I study?', 'Университет. На кого учиться?', 'Universitet. Qaysi yo\'nalishda o\'qiyman?'),
     choices: [
-      c(L3('Medicine', 'Медицина', 'Tibbiyot'), [o(L3('Six years of anatomy and no sleep. Diploma in hand.', 'Шесть лет анатомии и бессонницы. Диплом в руках.', 'Olti yil anatomiya va uyqusizlik. Diplom qo\'limda.'), { education: 'university', career: 'doctor', give: ['diploma'], unset: ['student'], set: ['left_home'], stats: { smarts: 8 } })]),
-      c(L3('Law', 'Юриспруденция', 'Huquqshunoslik'), [o(L3('I can argue with anyone now. Diploma in hand.', 'Теперь могу спорить с кем угодно. Диплом в руках.', 'Endi har kim bilan bahslasha olaman. Diplom qo\'limda.'), { education: 'university', career: 'lawyer', give: ['diploma'], unset: ['student'], set: ['left_home'], stats: { smarts: 6 } })]),
-      c(L3('Computer science', 'Информатика', 'Informatika'), [o(L3('Coffee, code, a laptop that never closes.', 'Кофе, код и ноутбук, который не закрывается.', 'Qahva, kod va hech yopilmaydigan noutbuk.'), { education: 'university', career: 'programmer', give: ['diploma', 'laptop'], unset: ['student'], set: ['left_home'], stats: { smarts: 7 } })]),
-      c(L3('Pedagogy', 'Педагогика', 'Pedagogika'), [o(L3('Practice in a school. The kids liked me.', 'Практика в школе. Дети меня полюбили.', 'Maktabda amaliyot. Bolalar meni yaxshi ko\'rib qolishdi.'), { education: 'university', career: 'teacher', give: ['diploma'], unset: ['student'], set: ['left_home'], stats: { morality: 3 } })]),
-      c(L3('Physics', 'Физика', 'Fizika'), [o(L3('I discovered that I like questions more than answers.', 'Я понял, что вопросы мне нравятся больше ответов.', 'Savollar menga javoblardan ko\'ra ko\'proq yoqishini angladim.', 'Я поняла, что вопросы мне нравятся больше ответов.'), { education: 'university', career: 'scientist', give: ['diploma'], unset: ['student'], set: ['left_home'], stats: { smarts: 9 } })]),
+      c(L3('Medicine', 'Медицина', 'Tibbiyot'), [o(L3('Six years of anatomy and no sleep. Diploma in hand.', 'Шесть лет анатомии и бессонницы. Диплом в руках.', 'Olti yil anatomiya va uyqusizlik. Diplom qo\'limda.'), { education: 'university', career: 'doctor', set: ['deg_doctor', 'left_home'], give: ['diploma'], unset: ['student'], stats: { smarts: 8 } })]),
+      c(L3('Law', 'Юриспруденция', 'Huquqshunoslik'), [o(L3('I can argue with anyone now. Diploma in hand.', 'Теперь могу спорить с кем угодно. Диплом в руках.', 'Endi har kim bilan bahslasha olaman. Diplom qo\'limda.'), { education: 'university', career: 'lawyer', set: ['deg_lawyer', 'left_home'], give: ['diploma'], unset: ['student'], stats: { smarts: 6 } })]),
+      c(L3('Computer science', 'Информатика', 'Informatika'), [o(L3('Coffee, code, a laptop that never closes.', 'Кофе, код и ноутбук, который не закрывается.', 'Qahva, kod va hech yopilmaydigan noutbuk.'), { education: 'university', career: 'programmer', set: ['deg_programmer', 'left_home'], give: ['diploma', 'laptop'], unset: ['student'], stats: { smarts: 7 } })]),
+      c(L3('Pedagogy', 'Педагогика', 'Pedagogika'), [o(L3('Practice in a school. The kids liked me.', 'Практика в школе. Дети меня полюбили.', 'Maktabda amaliyot. Bolalar meni yaxshi ko\'rib qolishdi.'), { education: 'university', career: 'teacher', set: ['deg_teacher', 'left_home'], give: ['diploma'], unset: ['student'], stats: { morality: 3 } })]),
+      c(L3('Physics', 'Физика', 'Fizika'), [o(L3('I discovered that I like questions more than answers.', 'Я понял, что вопросы мне нравятся больше ответов.', 'Savollar menga javoblardan ko\'ra ko\'proq yoqishini angladim.', 'Я поняла, что вопросы мне нравятся больше ответов.'), { education: 'university', career: 'scientist', set: ['deg_scientist', 'left_home'], give: ['diploma'], unset: ['student'], stats: { smarts: 9 } })]),
       c(L3('Party and drop out', 'Гулять и вылететь', 'Ko\'ngilxushlik qilib, haydalish'), [o(L3('Expelled after the second year. Great memories, though.', 'Отчислили после второго курса. Зато какие воспоминания.', 'Ikkinchi kursdan keyin haydaldim. Lekin xotiralar ajoyib.'), { education: 'dropout', unset: ['student'], set: ['left_home'], friends: 4, stats: { happiness: 4 } })]),
     ],
   }),
   ev({
-    id: 'leave_home', minAge: 18, maxAge: 26, once: true, cond: (s) => !s.flags.left_home,
+    id: 'leave_home', minAge: 18, maxAge: 26, cond: (s) => !s.flags.left_home,
     text: L3('It\'s time to move out of my parents\' place.', 'Пора съезжать от родителей.', 'Ota-onamning uyidan ko\'chish vaqti keldi.'),
     choices: [
       c(L3('Rent a small room', 'Снять комнатку', 'Kichik xona ijaraga olish'), [o(L3('My own keys. My own rules. My own dirty dishes.', 'Свои ключи. Свои правила. Своя грязная посуда.', 'O\'z kalitlarim. O\'z qoidalarim. O\'z iflos idishlarim.'), { set: ['left_home'], give: ['keys', 'wallet'], wear: ['jacket'], stats: { happiness: 5 } })]),

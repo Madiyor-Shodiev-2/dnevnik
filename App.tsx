@@ -7,15 +7,17 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { ACHIEVEMENT_MAP, emptyProfile, Profile } from './src/engine/achievements';
 import type { EndingResult } from './src/engine/endings';
 import { makeChoice, nextYear, settle, StepResult } from './src/engine/game';
-import { createLife } from './src/engine/life';
-import type { Gender, LifeState } from './src/engine/types';
+import { applyForJob, createLife, quitJob } from './src/engine/life';
+import type { CountryId, Gender, LifeState } from './src/engine/types';
+import { txt } from './src/i18n/lang';
 import type { Lang } from './src/i18n/lang';
-import { UI } from './src/i18n/ui';
+import { ui } from './src/i18n/ui';
 import { AchievementsScreen } from './src/ui/screens/Achievements';
 import { BookScreen } from './src/ui/screens/Book';
 import { DiaryScreen } from './src/ui/screens/Diary';
 import { EndingScreen } from './src/ui/screens/Ending';
 import { InventoryScreen } from './src/ui/screens/Inventory';
+import { JobsScreen } from './src/ui/screens/Jobs';
 import { LanguageScreen } from './src/ui/screens/Language';
 import { MenuScreen } from './src/ui/screens/Menu';
 import { NewLifeScreen } from './src/ui/screens/NewLife';
@@ -23,11 +25,11 @@ import { LangContext } from './src/ui/i18n';
 import { C, serif } from './src/ui/theme';
 import * as Save from './src/storage/save';
 
-type Screen = 'menu' | 'new' | 'diary' | 'inventory' | 'ending' | 'book' | 'ach' | 'lang';
+type Screen = 'menu' | 'new' | 'diary' | 'inventory' | 'jobs' | 'ending' | 'book' | 'ach' | 'lang';
 
 function deviceLang(): Lang {
   const code = getLocales()[0]?.languageCode ?? 'en';
-  return code === 'ru' ? 'ru' : code === 'uz' ? 'uz' : 'en';
+  return (['ru', 'uz', 'es', 'pt', 'de', 'tr', 'fr'] as Lang[]).includes(code as Lang) ? (code as Lang) : 'en';
 }
 
 const haptic = (kind: 'light' | 'heavy') => {
@@ -58,7 +60,7 @@ export default function App() {
   const showToast = (ids: string[]) => {
     if (!ids.length) return;
     const a = ACHIEVEMENT_MAP[ids[0]];
-    setToast(`${a.icon}  ${UI[lang].achievementUnlocked}: ${a.title[lang]}`);
+    setToast(`${a.icon}  ${ui(lang).achievementUnlocked}: ${txt(a.title, lang)}`);
     toastA.setValue(0);
     Animated.sequence([
       Animated.timing(toastA, { toValue: 1, duration: 300, useNativeDriver: true }),
@@ -82,8 +84,8 @@ export default function App() {
     }
   };
 
-  const start = (name: string, gender: Gender) => {
-    const s = createLife({ name, gender, lang });
+  const start = (name: string, gender: Gender, country: CountryId) => {
+    const s = createLife({ name, gender, country });
     setEnd(null);
     apply(settle(s, profile));
     setScreen('diary');
@@ -91,7 +93,7 @@ export default function App() {
 
   const askNew = () => {
     if (!life?.alive) return setScreen('new');
-    const t = UI[lang];
+    const t = ui(lang);
     Alert.alert(t.abandon, '', [
       { text: t.cancel, style: 'cancel' },
       { text: t.abandonYes, style: 'destructive', onPress: () => setScreen('new') },
@@ -120,11 +122,20 @@ export default function App() {
               onChoose={(i) => { haptic('light'); apply(makeChoice(life, profile, i)); }}
               onNext={() => { haptic('light'); apply(nextYear(life, profile)); }}
               onInventory={() => setScreen('inventory')}
+              onJobs={() => setScreen('jobs')}
               onMenu={() => setScreen(life.alive ? 'menu' : 'ending')}
             />
           )}
           {screen === 'inventory' && life && (
             <InventoryScreen life={life} onBack={() => setScreen('diary')} onChange={(l) => { setLife(l); Save.saveLife(l); }} />
+          )}
+          {screen === 'jobs' && life && (
+            <JobsScreen
+              life={life}
+              onBack={() => setScreen('diary')}
+              onQuit={() => { apply(settle(quitJob(life), profile)); setScreen('diary'); }}
+              onApply={(id) => { const r = applyForJob(life, id); haptic(r.hired ? 'heavy' : 'light'); apply(settle(r.state, profile)); setScreen('diary'); }}
+            />
           )}
           {screen === 'ending' && life && end && (
             <EndingScreen life={life} {...end} onRead={() => setScreen('diary')} onAgain={() => setScreen('new')} onMenu={() => setScreen('menu')} />

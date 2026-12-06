@@ -4,7 +4,7 @@ import { localizeMoney, money } from '../content/countries';
 import { EVENT_MAP } from '../content/events';
 import { ITEMS } from '../content/items';
 import { LINES } from '../content/lines';
-import type { CountryId, DiaryEntry, Gender, PathId } from '../engine/types';
+import type { CountryId, Delta, DiaryEntry, Gender, PathId } from '../engine/types';
 import { fmt, Lang, Params, txt } from '../i18n/lang';
 import { ui, UIKey } from '../i18n/ui';
 
@@ -54,6 +54,22 @@ export interface RenderedEntry {
   outcome?: string;
   line?: string;
   month?: number;
+  /** "❤️ +5 · 💵 −$200" — what the choice changed. */
+  delta?: string;
+}
+
+const DELTA_ICON: Record<string, string> = { health: '❤️', happiness: '😊', smarts: '🧠', looks: '✨', morality: '⚖️', fame: '⭐', money: '💵' };
+const DELTA_ORDER = ['money', 'health', 'happiness', 'smarts', 'looks', 'morality', 'fame'];
+
+export function deltaText(d: Delta | undefined, country: CountryId): string | undefined {
+  if (!d) return undefined;
+  const parts = DELTA_ORDER.filter((k) => d[k as keyof Delta]).map((k) => {
+    const v = d[k as keyof Delta]!;
+    const sign = v > 0 ? '+' : '−';
+    const num = k === 'money' ? money(Math.abs(v), country) : String(Math.abs(v));
+    return `${DELTA_ICON[k]} ${sign}${num}`;
+  });
+  return parts.length ? parts.join('  ·  ') : undefined;
 }
 
 export function renderEntry(e: DiaryEntry, lang: Lang, gender: Gender, country: CountryId): RenderedEntry {
@@ -65,12 +81,13 @@ export function renderEntry(e: DiaryEntry, lang: Lang, gender: Gender, country: 
   const ev = EVENT_MAP[e.e];
   if (!ev) return {};
   const p = e.p;
-  const out: RenderedEntry = { event: L(fmt(txt(ev.text, lang, gender), p)), month: e.m };
+  const out: RenderedEntry = { event: (ev.echo ? '↺ ' : '') + L(fmt(txt(ev.text, lang, gender), p)), month: e.m };
   if (e.c !== undefined && ev.choices?.[e.c]) {
     const ch = ev.choices[e.c];
     out.choice = L(fmt(txt(ch.text, lang, gender), p));
     const o = ch.outcomes[e.o ?? 0];
     if (o) out.outcome = L(fmt(txt(o.text, lang, gender), p));
+    out.delta = deltaText(e.d, country);
   } else if (ev.auto && e.o !== undefined) {
     out.outcome = L(fmt(txt(ev.auto[e.o].text, lang, gender), p));
   }

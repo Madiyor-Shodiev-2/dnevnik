@@ -5,7 +5,7 @@ import { EVENT_MAP, EVENTS } from '../content/events';
 import { JOBS } from '../content/jobs';
 import * as Inv from './inventory';
 import { Rng } from './rng';
-import type { Choice, CountryId, DeathCause, Effect, Gender, GameEvent, LifeState, Outcome, PathId, StatKey } from './types';
+import type { Choice, CountryId, DeathCause, Effect, Gender, GameEvent, DiaryEntry, Delta, LifeState, Outcome, PathId, StatKey } from './types';
 
 export const MAX_AGE = 100;
 
@@ -434,8 +434,17 @@ export function choose(s0: LifeState, choiceIndex: number): LifeState {
   const rng = new Rng(s.seed);
   s.pending.shift();
   const o = rollOutcome(choice.outcomes, s, rng);
-  page(s).entries.push({ e: ev.id, c: choiceIndex, o, p: params(s), m: s.month });
+  const entry: DiaryEntry = { e: ev.id, c: choiceIndex, o, p: params(s), m: s.month };
+  page(s).entries.push(entry);
+  const before = { ...s.stats, money: s.money, fame: s.fame };
   applyEffect(s, choice.outcomes[o].fx, rng);
+  const after = { ...s.stats, money: s.money, fame: s.fame };
+  const d: Delta = {};
+  for (const k of Object.keys(after) as (keyof typeof after)[]) {
+    const diff = Math.round(after[k] - before[k]);
+    if (diff) d[k] = diff;
+  }
+  if (Object.keys(d).length) (entry as { d?: Delta }).d = d;
   s.pending = s.pending.filter((id) => {
     const e = EVENT_MAP[id];
     return e && (e.prison === 'any' || !!e.prison === inPrison(s));

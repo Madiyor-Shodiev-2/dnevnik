@@ -88,7 +88,8 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onJobs, onMen
                   {showMonth && <Text style={st.month}>{monthName(lang, r.month!)}</Text>}
                   {r.event && <Text style={st.event}>{r.event}</Text>}
                   {r.choice && <Text style={st.choice}>— {r.choice}</Text>}
-                  {r.outcome && <Text style={st.outcome}>{r.outcome}</Text>}
+                  {r.outcome && <Text style={[st.outcome, r.delta ? { marginBottom: 2 } : null]}>{r.outcome}</Text>}
+                  {r.delta && <Text style={st.delta}>{r.delta}</Text>}
                   {r.line && <Text style={st.line}>{r.line}</Text>}
                 </FadeIn>
               );
@@ -100,7 +101,7 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onJobs, onMen
       <View style={st.bottom}>
         {ev ? (
           <FadeIn key={ev.id + life.age}>
-            <Text style={st.question}>{localizeMoney(fmt(g(ev.text, lang, life.gender), { partner: life.rel.partner?.name ?? '', child: life.rel.children.at(-1)?.name ?? '', name: life.name, exam: COUNTRY_DEFS[life.country].exam }), life.country)}</Text>
+            <Text style={st.question}>{ev.echo ? '↺ ' : ''}{localizeMoney(fmt(g(ev.text, lang, life.gender), { partner: life.rel.partner?.name ?? '', child: life.rel.children.at(-1)?.name ?? '', name: life.name, exam: COUNTRY_DEFS[life.country].exam }), life.country)}</Text>
             {(ev.choices ?? []).map((c, i) => {
               const ok = choiceAvailable(c, life);
               // Choices that need an item are shown greyed out, so the inventory matters.
@@ -132,6 +133,7 @@ const st = StyleSheet.create({
   event: { fontFamily: hand, fontSize: 18, color: C.ink, lineHeight: 26 },
   choice: { fontFamily: hand, fontSize: 16, color: C.inkSoft, fontStyle: 'italic', marginLeft: 10, marginTop: 2 },
   outcome: { fontFamily: hand, fontSize: 18, color: C.ink, lineHeight: 26, marginBottom: 8 },
+  delta: { fontFamily: serif, fontSize: 13, color: C.accentSoft, marginBottom: 10, marginLeft: 10 },
   line: { fontFamily: hand, fontSize: 17, color: C.inkSoft, lineHeight: 25, marginBottom: 6 },
   bottom: { padding: 14, borderTopWidth: 1, borderTopColor: C.line, backgroundColor: '#EFE5CD' },
   question: { fontFamily: serif, fontSize: 17, color: C.ink, marginBottom: 6, lineHeight: 24 },

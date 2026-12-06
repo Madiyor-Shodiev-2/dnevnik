@@ -77,8 +77,11 @@ export interface InventoryState {
 /* ---------- Diary ---------- */
 
 export type DiaryEntry =
-  | { e: string; c?: number; o?: number; p?: Params; m?: number }
+  | { e: string; c?: number; o?: number; p?: Params; m?: number; d?: Delta }
   | { k: string; p?: Params; m?: number };
+
+/** What a choice changed, shown under the outcome ("❤️ +5 · 💵 −$200"). */
+export type Delta = Partial<Record<StatKey | 'money' | 'fame', number>>;
 
 export interface DiaryYear {
   age: number;
@@ -183,6 +186,8 @@ export interface GameEvent {
   /** true: only in prison. false/undefined: only outside. 'any': both. */
   prison?: boolean | 'any';
   cond?: (s: LifeState) => boolean;
+  /** A memory: the past comes back (shown with ↺ in the diary). */
+  echo?: boolean;
   text: GL;
   /** No choices = happens automatically, first outcome list is rolled. */
   choices?: Choice[];

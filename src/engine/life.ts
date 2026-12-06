@@ -1,6 +1,6 @@
 import type { Params } from '../i18n/lang';
 import { CAREERS, salaryOf } from '../content/careers';
-import { randomName } from '../content/countries';
+import { country, randomName } from '../content/countries';
 import { EVENT_MAP, EVENTS } from '../content/events';
 import { JOBS } from '../content/jobs';
 import * as Inv from './inventory';
@@ -30,6 +30,7 @@ export function params(s: LifeState): Params {
     partner: s.rel.partner?.name ?? '',
     child: s.rel.children[s.rel.children.length - 1]?.name ?? '',
     age: s.age,
+    exam: country(s.country).exam,
   };
 }
 

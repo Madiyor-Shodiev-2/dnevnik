@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CAREERS } from '../../content/careers';
-import { localizeMoney, money } from '../../content/countries';
+import { COUNTRY_DEFS, localizeMoney, money } from '../../content/countries';
 import { g } from '../../engine/endings';
 import { capacity } from '../../engine/inventory';
 import { canLookForJob, choiceAvailable, currentEvent, hasItem, inPrison } from '../../engine/life';
@@ -100,7 +100,7 @@ export function DiaryScreen({ life, onChoose, onNext, onInventory, onJobs, onMen
       <View style={st.bottom}>
         {ev ? (
           <FadeIn key={ev.id + life.age}>
-            <Text style={st.question}>{localizeMoney(fmt(g(ev.text, lang, life.gender), { partner: life.rel.partner?.name ?? '', child: life.rel.children.at(-1)?.name ?? '', name: life.name }), life.country)}</Text>
+            <Text style={st.question}>{localizeMoney(fmt(g(ev.text, lang, life.gender), { partner: life.rel.partner?.name ?? '', child: life.rel.children.at(-1)?.name ?? '', name: life.name, exam: COUNTRY_DEFS[life.country].exam }), life.country)}</Text>
             {(ev.choices ?? []).map((c, i) => {
               const ok = choiceAvailable(c, life);
               // Choices that need an item are shown greyed out, so the inventory matters.

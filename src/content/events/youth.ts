@@ -69,8 +69,8 @@ export const YOUTH = [
     ],
   }),
   ev({
-    id: 'final_exams', minAge: 17, maxAge: 18, cond: (s) => s.education === 'school',
-    text: L3('Final exams. Then: university, work, or the army?', 'Выпускные экзамены. А дальше университет, работа или армия?', 'Bitiruv imtihonlari. Keyin universitet, ish yoki armiya?'),
+    id: 'final_exams', minAge: 17, maxAge: 18, weight: 60, cond: (s) => s.education === 'school',
+    text: L3('Final exams, then the big one: {exam}. After that, university, work or the army?', 'Выпускные экзамены, а потом самое главное: {exam}. Дальше университет, работа или армия?', "Bitiruv imtihonlari, keyin eng muhimi: {exam}. Undan keyin universitet, ish yoki armiya?"),
     choices: [
       c(L3('Apply to university', 'Поступать в университет', 'Universitetga hujjat topshirish'), [
         o(L3('I got in! A student now.', 'Поступил! Теперь я студент.', 'O\'qishga kirdim! Endi talabaman.', 'Поступила! Теперь я студентка.'), { set: ['student'], stats: { happiness: 8 } }, (s) => s.stats.smarts),
@@ -82,7 +82,7 @@ export const YOUTH = [
     ],
   }),
   ev({
-    id: 'university_years', minAge: 18, maxAge: 24, cond: (s) => !!s.flags.student,
+    id: 'university_years', minAge: 18, maxAge: 24, weight: 60, cond: (s) => !!s.flags.student,
     text: L3('University. What do I study?', 'Университет. На кого учиться?', 'Universitet. Qaysi yo\'nalishda o\'qiyman?'),
     choices: [
       c(L3('Medicine', 'Медицина', 'Tibbiyot'), [o(L3('Six years of anatomy and no sleep. Diploma in hand.', 'Шесть лет анатомии и бессонницы. Диплом в руках.', 'Olti yil anatomiya va uyqusizlik. Diplom qo\'limda.'), { education: 'university', career: 'doctor', set: ['deg_doctor', 'left_home'], give: ['diploma'], unset: ['student'], stats: { smarts: 8 } })]),
@@ -94,7 +94,7 @@ export const YOUTH = [
     ],
   }),
   ev({
-    id: 'leave_home', minAge: 18, maxAge: 26, cond: (s) => !s.flags.left_home,
+    id: 'leave_home', minAge: 18, maxAge: 26, weight: 20, cond: (s) => !s.flags.left_home,
     text: L3('It\'s time to move out of my parents\' place.', 'Пора съезжать от родителей.', 'Ota-onamning uyidan ko\'chish vaqti keldi.'),
     choices: [
       c(L3('Rent a small room', 'Снять комнатку', 'Kichik xona ijaraga olish'), [o(L3('My own keys. My own rules. My own dirty dishes.', 'Свои ключи. Свои правила. Своя грязная посуда.', 'O\'z kalitlarim. O\'z qoidalarim. O\'z iflos idishlarim.'), { set: ['left_home'], give: ['keys', 'wallet'], wear: ['jacket'], stats: { happiness: 5 } })]),

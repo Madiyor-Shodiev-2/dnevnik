@@ -14,6 +14,8 @@ export interface CountryDef {
    */
   currency: { symbol: string; rate: number; before: boolean; round: number };
   conscription: boolean;
+  /** University entrance exam, as people there call it. */
+  exam: string;
   names: Record<Gender, string[]>;
 }
 
@@ -25,6 +27,7 @@ export const COUNTRY_DEFS: Record<CountryId, CountryDef> = {
     name: { en: 'USA', ru: 'США', uz: 'AQSh', es: 'EE. UU.', pt: 'EUA', de: 'USA', tr: 'ABD', fr: 'États-Unis' },
     currency: { symbol: '$', rate: 1, before: true, round: 1 },
     conscription: false,
+    exam: 'SAT',
     names: {
       m: ['James', 'Noah', 'Liam', 'Ethan', 'Lucas', 'Oliver', 'Henry', 'Jack', 'Leo', 'Samuel', 'Daniel', 'Mason'],
       f: ['Emma', 'Olivia', 'Mia', 'Grace', 'Lily', 'Chloe', 'Ella', 'Sophie', 'Ruby', 'Ava', 'Hannah', 'Nora'],
@@ -35,6 +38,7 @@ export const COUNTRY_DEFS: Record<CountryId, CountryDef> = {
     name: { en: 'Russia', ru: 'Россия', uz: 'Rossiya', es: 'Rusia', pt: 'Rússia', de: 'Russland', tr: 'Rusya', fr: 'Russie' },
     currency: { symbol: '₽', rate: 30, before: false, round: 10 },
     conscription: true,
+    exam: 'ЕГЭ',
     names: {
       m: ['Алексей', 'Дмитрий', 'Иван', 'Максим', 'Артём', 'Никита', 'Сергей', 'Михаил', 'Андрей', 'Павел', 'Егор', 'Кирилл'],
       f: ['Анна', 'Мария', 'Екатерина', 'Ольга', 'Дарья', 'Алина', 'Полина', 'Виктория', 'Ксения', 'Софья', 'Вера', 'Лиза'],
@@ -45,6 +49,7 @@ export const COUNTRY_DEFS: Record<CountryId, CountryDef> = {
     name: { en: 'Uzbekistan', ru: 'Узбекистан', uz: "O'zbekiston", es: 'Uzbekistán', pt: 'Uzbequistão', de: 'Usbekistan', tr: 'Özbekistan', fr: 'Ouzbékistan' },
     currency: { symbol: "so'm", rate: 2800, before: false, round: 1000 },
     conscription: true,
+    exam: 'DTM test',
     names: {
       m: ['Aziz', 'Bekzod', 'Jasur', 'Sardor', 'Otabek', 'Diyor', 'Shoxrux', 'Javohir', 'Sanjar', "Ulug'bek", 'Akmal', 'Rustam'],
       f: ['Madina', 'Dilnoza', 'Malika', 'Nilufar', 'Shahnoza', 'Gulnora', 'Zarina', 'Sevara', 'Kamola', 'Mohira', 'Lola', 'Feruza'],
@@ -55,6 +60,7 @@ export const COUNTRY_DEFS: Record<CountryId, CountryDef> = {
     name: { en: 'Turkey', ru: 'Турция', uz: 'Turkiya', es: 'Turquía', pt: 'Turquia', de: 'Türkei', tr: 'Türkiye', fr: 'Turquie' },
     currency: { symbol: '₺', rate: 25, before: false, round: 10 },
     conscription: true,
+    exam: 'YKS',
     names: {
       m: ['Mehmet', 'Mustafa', 'Ahmet', 'Emre', 'Burak', 'Can', 'Yusuf', 'Kerem', 'Murat', 'Ali', 'Efe', 'Hakan'],
       f: ['Zeynep', 'Elif', 'Ayşe', 'Fatma', 'Merve', 'Esra', 'Defne', 'Ebru', 'Selin', 'Büşra', 'Ece', 'Derya'],
@@ -65,6 +71,7 @@ export const COUNTRY_DEFS: Record<CountryId, CountryDef> = {
     name: { en: 'Germany', ru: 'Германия', uz: 'Germaniya', es: 'Alemania', pt: 'Alemanha', de: 'Deutschland', tr: 'Almanya', fr: 'Allemagne' },
     currency: { symbol: '€', rate: 1.1, before: false, round: 1 },
     conscription: false,
+    exam: 'Abitur',
     names: {
       m: ['Lukas', 'Leon', 'Finn', 'Jonas', 'Paul', 'Felix', 'Maximilian', 'Elias', 'Tim', 'Jan', 'Moritz', 'Niklas'],
       f: ['Mia', 'Hannah', 'Lea', 'Lena', 'Anna', 'Emilia', 'Marie', 'Laura', 'Sophie', 'Clara', 'Johanna', 'Lina'],
@@ -75,6 +82,7 @@ export const COUNTRY_DEFS: Record<CountryId, CountryDef> = {
     name: { en: 'Brazil', ru: 'Бразилия', uz: 'Braziliya', es: 'Brasil', pt: 'Brasil', de: 'Brasilien', tr: 'Brezilya', fr: 'Brésil' },
     currency: { symbol: 'R$', rate: 2.5, before: true, round: 1 },
     conscription: false,
+    exam: 'ENEM',
     names: {
       m: ['João', 'Pedro', 'Lucas', 'Gabriel', 'Mateus', 'Rafael', 'Gustavo', 'Thiago', 'Bruno', 'Felipe', 'Davi', 'Caio'],
       f: ['Maria', 'Ana', 'Júlia', 'Beatriz', 'Larissa', 'Camila', 'Fernanda', 'Gabriela', 'Letícia', 'Mariana', 'Bianca', 'Lívia'],
@@ -85,6 +93,7 @@ export const COUNTRY_DEFS: Record<CountryId, CountryDef> = {
     name: { en: 'Spain', ru: 'Испания', uz: 'Ispaniya', es: 'España', pt: 'Espanha', de: 'Spanien', tr: 'İspanya', fr: 'Espagne' },
     currency: { symbol: '€', rate: 0.9, before: false, round: 1 },
     conscription: false,
+    exam: 'EBAU',
     names: {
       m: ['Hugo', 'Martín', 'Lucas', 'Pablo', 'Daniel', 'Alejandro', 'Javier', 'Diego', 'Sergio', 'Álvaro', 'Carlos', 'Mario'],
       f: ['Lucía', 'Sofía', 'Martina', 'María', 'Paula', 'Julia', 'Elena', 'Carmen', 'Laura', 'Alba', 'Noa', 'Irene'],
@@ -95,6 +104,7 @@ export const COUNTRY_DEFS: Record<CountryId, CountryDef> = {
     name: { en: 'France', ru: 'Франция', uz: 'Fransiya', es: 'Francia', pt: 'França', de: 'Frankreich', tr: 'Fransa', fr: 'France' },
     currency: { symbol: '€', rate: 1, before: false, round: 1 },
     conscription: false,
+    exam: 'Bac',
     names: {
       m: ['Gabriel', 'Louis', 'Raphaël', 'Jules', 'Adam', 'Lucas', 'Hugo', 'Arthur', 'Nathan', 'Théo', 'Paul', 'Tom'],
       f: ['Louise', 'Emma', 'Jade', 'Alice', 'Chloé', 'Léa', 'Manon', 'Camille', 'Inès', 'Zoé', 'Clara', 'Juliette'],

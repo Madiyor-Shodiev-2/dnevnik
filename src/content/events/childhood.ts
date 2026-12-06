@@ -11,7 +11,7 @@ export const CHILDHOOD = [
     ],
   }),
   ev({
-    id: 'toddler_clothes', minAge: 3, maxAge: 4,
+    id: 'toddler_clothes', minAge: 3, maxAge: 4, weight: 80,
     text: L3('Mom brought home my first real clothes with pockets!', 'Мама принесла мою первую настоящую одежду с карманами!', 'Onam cho\'ntakli birinchi haqiqiy kiyimimni olib keldi!'),
     choices: [
       c(L3('Fill the pockets with stones', 'Набить карманы камушками', 'Cho\'ntaklarni toshchalar bilan to\'ldirish'), [o(L3('Shorts on, T-shirt on, pockets heavy. Happy.', 'Шорты, футболка, тяжёлые карманы. Счастье.', 'Shortik, futbolka, og\'ir cho\'ntaklar. Baxt.'), { wear: ['shorts', 'tshirt'], stats: { happiness: 4 } })]),
@@ -31,7 +31,7 @@ export const CHILDHOOD = [
     ],
   }),
   ev({
-    id: 'school_start', minAge: 6, maxAge: 7,
+    id: 'school_start', minAge: 6, maxAge: 7, weight: 80,
     text: L3('First day of school. A new backpack, new jeans, a lot of strangers.', 'Первый день в школе. Новый рюкзак, новые джинсы и куча незнакомцев.', 'Maktabdagi birinchi kun. Yangi ryukzak, yangi jinsi shim va ko\'plab notanish odamlar.'),
     choices: [
       c(L3('Sit at the front', 'Сесть за первую парту', 'Birinchi partaga o\'tirish'), [o(L3('The teacher noticed me right away.', 'Учительница сразу меня заметила.', 'O\'qituvchi meni darhol payqadi.'), { stats: { smarts: 4 }, education: 'school', wear: ['school_bag', 'jeans'], give: ['book'] })]),

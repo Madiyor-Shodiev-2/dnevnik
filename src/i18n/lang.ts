@@ -41,9 +41,14 @@ export function txt(t: L, lang: Lang, gender: G = 'm'): string {
   const table = TABLES[lang];
   if (t.k && table) {
     const v = (gender === 'f' && table[t.k + '.f']) || table[t.k];
-    if (v) return v;
+    if (v) return gendered(v, gender);
   }
   return t.en;
+}
+
+/** Table strings may hold inline gender forms: "cansad[o|a]" → "cansado" / "cansada". */
+export function gendered(text: string, gender: G): string {
+  return text.replace(/\[([^\[\]|]*)\|([^\[\]]*)\]/g, (_, m, f) => (gender === 'f' ? f : m));
 }
 
 export function tr(l: L, lang: Lang, params?: Params, gender: G = 'm'): string {

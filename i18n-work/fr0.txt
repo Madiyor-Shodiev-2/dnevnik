@@ -1,0 +1,230 @@
+Tout le monde attend mon premier mot.
+« Maman »
+Maman a pleuré de bonheur.
+« Papa »
+Papa l'a raconté à toute la rue.
+« Non ! »
+Un sacré caractère, ont-ils dit.
+Maman a rapporté mes premiers vrais vêtements avec des poches !
+Remplir les poches de cailloux
+Short, t-shirt, poches lourdes. Heureu[x|se].
+Y cacher mon nounours
+Le nounours ne rentrait pas, alors je l'ai porté à la main.
+Un garçon à la maternelle m'a pris mon jouet.
+Le frapper
+J'ai gagné. La maîtresse a appelé mes parents.
+Il était plus grand. Je suis rentré[|e] avec un bleu.
+Le dire à la maîtresse
+J'ai récupéré le jouet, et le surnom de « rapporteu[r|se] ».
+Laisser tomber
+De toute façon, j'ai trouvé un meilleur jouet.
+Premier jour d'école. Un cartable neuf, un jean neuf, plein d'inconnus.
+M'asseoir devant
+La maîtresse m'a remarqué[|e] tout de suite.
+M'asseoir au fond
+Trouvé deux copains qui détestent aussi se lever tôt.
+Gros contrôle demain.
+Réviser toute la soirée
+Meilleure note. Maman l'a encadrée.
+J'ai révisé et j'ai quand même raté. La vie est injuste.
+Copier sur un copain
+Personne n'a rien vu.
+Pris[|e]. Les parents convoqués.
+Plutôt jouer dehors
+Mauvaise note, super journée.
+J'ai trouvé un portefeuille dans la rue. Il y a de l'argent et une carte d'identité.
+Le rendre à son propriétaire
+Le propriétaire m'a serré[|e] dans ses bras et m'a donné une récompense.
+Le propriétaire l'a juste pris et il est parti. Quand même, je me sens propre.
+Garder l'argent
+$200 de plus, et un peu plus lourd[|e] à l'intérieur.
+Un chiot errant m'a suivi[|e] jusqu'à la maison.
+Supplier mes parents de le garder
+Ils ont dit oui. Il s'appelle Bars.
+Ils ont dit non. J'ai pleuré toute la nuit.
+Lui donner à manger et le laisser partir
+Il a remué la queue et s'est sauvé.
+Mes parents veulent que je choisisse une activité après l'école.
+Football
+Je cours plus vite que tout le monde dans la classe.
+École de musique
+Des gammes tous les jours. J'ai mal aux doigts, mais c'est joli.
+Dessin
+Mon dessin est accroché dans le couloir de l'école.
+Échecs et robotique
+J'ai construit un robot qui marche presque.
+Rien, j'aime la rue
+La rue donne ses propres leçons.
+Mes parents crient encore dans la cuisine.
+Mettre mon casque
+J'ai appris à disparaître dans mon propre monde.
+Entrer et leur demander d'arrêter
+Ils se sont tus et m'ont serré[|e] dans leurs bras.
+Papa a claqué la porte et est parti une semaine.
+L'épicier s'est retourné. Le chocolat est juste là.
+Le glisser dans ma poche
+Le chocolat le plus doux de ma vie.
+Attrapé[|e] par l'oreille. Maman a payé, morte de honte.
+Le payer avec mes économies
+Le chocolat honnête a bon goût aussi.
+Tout le monde dans la classe a un téléphone, sauf moi.
+En demander un à mes parents
+Un téléphone pour mon anniversaire ! Il vit dans ma poche maintenant.
+« On n'a pas les moyens. » J'ai compris.
+Économiser avec des petits boulots
+Un an à laver des voitures, et il est à moi.
+Derrière l'école, les grands m'offrent une cigarette.
+La prendre
+J'ai toussé, mais maintenant je fais partie de la bande. Un paquet a atterri dans ma poche.
+Refuser
+Ils ont ri. Je m'en fichais.
+Ils m'ont appelé[|e] « bébé » pendant un mois.
+La toux du matin s'aggrave.
+Arrêter pour de bon
+Un mois difficile. Puis j'ai pu respirer à nouveau.
+J'ai tenu trois jours.
+Encore un paquet
+Demain. Demain, c'est sûr.
+Je n'arrive pas à arrêter de regarder quelqu'un de ma classe.
+Écrire une lettre d'amour
+La réponse : « Moi aussi. » On s'est tenu la main après l'école.
+La lettre a été lue à voix haute devant toute la classe.
+Garder le secret
+Certains amours ne vivent que dans un journal intime.
+Une fête chez un ami. Ses parents sont partis. Il y a de l'alcool.
+Boire avec tout le monde
+La meilleure nuit de ma vie. Le pire matin de ma vie.
+Je me suis réveillé[|e] au commissariat.
+Danser, mais sans alcool
+Je me souviens de tout, et c'est génial.
+Rester à la maison
+J'ai lu un livre. Raté toutes les histoires du lundi.
+Des grands du quartier disent qu'on peut se faire de l'argent facile. Il suffit de porter un colis.
+Le porter
+$500 faciles. Ils m'ont donné un couteau « au cas où ».
+La police m'a arrêté[|e] en chemin. Il y avait de la drogue dedans.
+Dire non et partir
+Après ça, ils m'ont regardé[|e] autrement.
+Les examens de fin d'année, puis le grand : {exam}. Ensuite, la fac, le travail ou l'armée ?
+M'inscrire à la fac
+Admis[|e] ! Me voilà étudiant[|e].
+Pas assez de points. Peut-être l'an prochain.
+Commencer à travailler tout de suite
+Un boulot sur un chantier. Mon propre argent.
+M'engager dans l'armée
+Coupe courte, uniforme, discipline.
+Tout plaquer et vivre libre
+Pas de diplôme, pas de plan, pas de regrets. Pour l'instant.
+La fac. J'étudie quoi ?
+Médecine
+Six ans d'anatomie sans dormir. Diplôme en poche.
+Droit
+Je peux débattre avec n'importe qui. Diplôme en poche.
+Informatique
+Café, code, et un portable qui ne se ferme jamais.
+Sciences de l'éducation
+Stage dans une école. Les enfants m'ont adoré[|e].
+Physique
+J'ai découvert que j'aime les questions plus que les réponses.
+Faire la fête et abandonner
+Renvoyé[|e] en deuxième année. Mais quels souvenirs.
+Il est temps de quitter la maison de mes parents.
+Louer une petite chambre
+Mes clés. Mes règles. Ma vaisselle sale.
+Rester encore un peu
+La cuisine de maman vaut le coup.
+L'unité part en mission dangereuse.
+Me porter volontaire pour le front
+Je suis revenu[|e] avec une médaille sur la poitrine.
+Des éclats d'obus. Des mois à l'hôpital.
+Je ne suis pas revenu[|e].
+Rester à la base
+Paperasse et tours de garde. Sans risque.
+Quitter l'armée
+Retour à la vie civile.
+Quelqu'un a vu mon talent et m'a offert une chance.
+Signer avec un label
+Ma première chanson passe à la radio.
+Exposer mes tableaux
+Deux tableaux vendus le premier soir.
+Passer un essai dans une équipe pro
+Signé[|e] ! Sporti[f|ve] professionnel[|le].
+Pas assez bon[|ne]. Pas encore.
+Passer un casting
+Un petit rôle dans une série !
+« Suivant ! »
+Écrire un roman
+Une petite maison d'édition a dit oui.
+Pas maintenant
+Peut-être dans une autre vie.
+Il y a une chance de promotion au travail.
+Faire des heures sup pendant des mois
+Promu[|e] ! Nouveau bureau, nouveau salaire.
+C'est le neveu du patron qui l'a eue.
+Flatter le patron
+Ça a marché. Je me sens un peu sale.
+Le patron m'a percé[|e] à jour.
+Ne pas m'embêter
+La vie, ce n'est pas que le travail.
+J'ai des économies et une idée d'entreprise.
+Tout risquer
+L'entreprise a décollé !
+Faillite en un an. Retour à zéro.
+Garder l'emploi sûr
+Bien dormir, rêver petit.
+On me propose de me présenter au conseil municipal.
+Faire une campagne honnête
+Élu[|e] ! Me voilà politicien[|ne].
+Perdu de 300 voix.
+Acheter des voix
+Élu[|e]. Le prix a été élevé.
+Un journaliste l'a découvert. Scandale et procès.
+Non, la politique, c'est sale
+Je suis resté[|e] à l'écart.
+Le parti veut que je me présente à la présidentielle.
+Me présenter
+J'ai gagné. Tout le pays me regarde.
+Perdu. Retour au conseil.
+Refuser
+Certains pouvoirs sont trop lourds.
+Au café, je croise toujours les mêmes yeux.
+Dire bonjour
+On a parlé jusqu'à la fermeture. Voici {partner}.
+Un sourire poli, et rien de plus.
+Envoyer des fleurs
+Ça a marché. Voici {partner}.
+Les fleurs sont revenues avec un mot : « Déjà pris. »
+Plutôt swiper sur une appli de rencontre
+Un match ! Voici {partner}.
+Quarante matchs, zéro conversation.
+Rester seul[|e] pour l'instant
+La liberté a sa saveur.
+Une longue soirée avec {partner}. Des bougies. Personne ne veut partir.
+Rester la nuit (avec protection)
+Le reste de la nuit reste entre nous.
+Rester la nuit
+Le reste de la nuit reste entre nous.
+Deux mois plus tard : deux barres sur le test. Nous allons avoir un bébé.
+Prendre son temps
+On a parlé jusqu'à l'aube à la place.
+Je passe devant une pharmacie.
+Acheter des préservatifs
+Adulte responsable.
+Acheter des vitamines
+La santé d'abord.
+Passer mon chemin
+Rien à acheter aujourd'hui.
+{partner} et moi sommes ensemble depuis longtemps. C'est peut-être le moment ?
+Faire ma demande
+Oui ! Le mariage a eu deux cents invités et un gâteau.
+« Ce n'est pas le moment. » Ça a fait mal.
+Pas encore
+On est bien comme ça.
+Rompre
+On a pleuré et chacun est parti de son côté.
+{partner} me demande : « Tu veux un enfant ? »
+Oui
+Un bébé est né. Nous l'avons appelé {child}.
+Ça n'a pas marché cette année. On garde espoir.
+Pas maintenant
+On a le temps.

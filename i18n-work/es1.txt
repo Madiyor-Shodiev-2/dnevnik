@@ -1,0 +1,230 @@
+Alguien del trabajo coquetea conmigo descaradamente. {partner} está fuera una semana.
+Ceder
+Nadie se enteró. Pero yo lo sé.
+{partner} encontró los mensajes. Divorcio.
+Ser fiel
+Me fui a casa y llamé a {partner}.
+{partner} y yo ya casi no hablamos.
+Terapia de pareja
+Es duro, pero lo volvemos a intentar.
+La terapia demostró que se había acabado.
+Un viaje juntos
+El mar nos recordó por qué.
+Pedir el divorcio
+Abogados, papeles, silencio.
+{partner} lleva mucho tiempo enferm[a|o].
+Quedarme junto a la cama cada día
+{partner} murió cogiéndome la mano.
+Venden un coche de segunda mano cerca.
+Comprarlo
+Libertad sobre cuatro ruedas.
+Seguir andando
+Bueno para las piernas.
+Carretera de noche, lluvia, estoy cansad[o|a].
+Parar y dormir
+Llegué a casa por la mañana, viv[o|a].
+Seguir adelante
+Llegué a casa. Suerte.
+Un choque. Costillas rotas, coche destrozado.
+Lo último que vi fueron unos faros.
+Beberme una botella «para entrar en calor» y conducir
+Me paró la policía. Sin carné y a juicio.
+No vi el árbol.
+Venden un piso que me encanta.
+Comprarlo
+Mis propias paredes. Un armario para todas mis cosas.
+Seguir de alquiler
+El dinero se queda en el banco.
+Un billete de lotería cuesta $5.
+Comprar uno
+Nada. Como siempre.
+¡$1,000! Cena para todos.
+PREMIO GORDO. Dos millones de dólares.
+Tirar el dinero
+Me quedé mis $5.
+Un vuelo barato al extranjero.
+Hacer la mochila e irme
+Montañas, mar, comida nueva. Volví un poco distint[o|a].
+Intenté subir una montaña sol[o|a].
+Quedarme en casa
+Quizá el año que viene.
+Han abierto un gimnasio al lado de casa.
+Entrenar tres veces por semana
+Más fuerte. Mejor. Cansad[o|a].
+Pagar la cuota y no ir nunca
+Un clásico.
+El médico mira mis pruebas durante mucho, mucho rato.
+Tratamiento caro en el extranjero
+Funcionó. Recuperé mi vida.
+Demasiado tarde.
+Tratamiento normal
+Meses de tratamiento. Lo superé.
+El tratamiento no sirvió.
+Ignorarlo
+Fue a peor.
+Mala semana. Hay una botella en la estantería de la tienda.
+Comprarla y beber sol[o|a]
+Ayudó. Por una noche. Luego se volvió costumbre.
+Solo una noche, nada más.
+Mejor llamar a un amigo
+Hablamos dos horas. Ayudó más.
+Salir a pasear
+Aire fresco, cabeza despejada.
+Un viejo amigo me pide prestados $2,000.
+Prestárselos
+Me los devolvió en un año con una botella de buen vino.
+Nunca volví a ver ese dinero ni a ese amigo.
+Negarme
+La amistad se enfrió.
+Ha estallado una guerra. Hay una citación en mi buzón.
+Ir a servir
+Dos años en el infierno. Volví a casa.
+No volví a casa.
+Huir del país
+Un país nuevo, un idioma nuevo, sin vuelta atrás.
+Esconderme
+Nunca me encontraron.
+Me encontraron. Juicio por evasión.
+La policía me para en la calle: «Vacíe los bolsillos».
+Obedecer
+No encontraron nada y me dejaron ir.
+Encontraron lo que llevaba. Esposas.
+Correr
+Me escapé por los patios.
+Me pillaron y me acusaron de resistencia a la autoridad.
+Ofrecer un soborno
+El agente lo cogió y se fue.
+Agente equivocado. Intento de soborno.
+Tarde, en un callejón vacío, un hombre con un reloj caro.
+Amenazarle con la navaja
+Me lo dio todo y salió corriendo.
+Se defendió. Huí sangrando.
+Un coche patrulla dobló la esquina.
+Robarle la cartera sin que se dé cuenta
+Limpio. Ni se enteró.
+Me agarró la muñeca y gritó llamando a la policía.
+Pasar de largo
+No es mi noche, no es mi vida.
+Un tipo ofrece una pistola, sin preguntas.
+Comprarla ($800)
+Pesa. Necesita un bolsillo grande o una bolsa.
+No
+Hay puertas que mejor dejar cerradas.
+Me ofrecen vender unas bolsitas por mi cuenta. Buen dinero.
+Coger las bolsitas
+Una bolsita acabó en mi bolsillo. Los clientes llamaban cada noche.
+Probarlo yo
+El mundo se volvió brillante. Luego gris. Luego necesitaba más.
+Casi se me para el corazón. Nunca más.
+Negarme
+Bloqueé su número.
+Necesito otra dosis. Todo lo demás se desvanece.
+Ir a rehabilitación
+Limpi[o|a]. Un día a la vez.
+Me escapé a la semana.
+Una dosis más
+Fue suficiente. Por ahora.
+Demasiado.
+La banda planea un golpe a una joyería.
+Me apunto
+Trabajo limpio. Mi parte: $80,000.
+Alarma. Sirenas. Esposas.
+El guardia iba armado.
+Esta vez paso
+Pillaron a dos. Tuve suerte.
+Un hombre con un traje caro dice que el jefe quiere conocerme.
+Aceptar y subir en la escalera
+Años después, ahora me llaman «jef[e|a]».
+Rechazarlo con educación
+Sonrió y se fue. Yo me fui de la ciudad.
+A los jefes no les gusta la palabra «no».
+Una familia rival quiere mi territorio.
+Golpear primero
+La ciudad es mía.
+Fueron más rápidos.
+Negociar
+Nos repartimos la ciudad. Paz, por ahora.
+Ir a la policía y declarar
+Protección de testigos. Nombre nuevo, ciudad nueva.
+Primer día en la celda. Un tipo enorme está sentado en mi litera.
+Decirle que se quite
+Me miró un buen rato y se apartó. Respeto.
+Me desperté en la enfermería.
+Dormir en el suelo
+Suelo frío, noche tranquila.
+Una banda ofrece protección. A cambio: «favores».
+Unirme a ellos
+Ahora nadie me toca. Pero les debo.
+Seguir sol[o|a]
+Cada día es una pequeña guerra.
+En el taller podría afilar un trozo de metal.
+Hacer un pincho y esconderlo en el bolsillo del uniforme
+Cabe en un bolsillo pequeño. Me siento más segur[o|a].
+No arriesgarme
+Un expediente limpio ayuda con la condicional.
+Estalla una pelea en el patio. Alguien viene a por mí.
+Usar el pincho
+Retrocedió. Los guardias me añadieron dos años.
+Él también tenía uno.
+Pelear a puñetazos
+Gané. Magullad[o|a] pero respetad[o|a].
+Perdí de mala manera.
+Llamar a los guardias
+A salvo hoy. «Chivat[o|a]» para siempre.
+La biblioteca de la cárcel tiene un curso a distancia.
+Estudiar Derecho
+Conozco mi caso mejor que mi abogado.
+Escribir mi historia
+Cien páginas de verdad.
+Mejor levantar pesas
+Más fuerte cada mes.
+Audiencia de libertad condicional.
+Mostrar arrepentimiento sincero
+¡Libertad anticipada!
+Denegada.
+Decirles lo que pienso de verdad
+El juez no dijo nada y sonrió. Denegada.
+Mi compañero de celda encontró un punto débil en el muro.
+Fugarme esta noche
+Libre. Huyendo. Con otro nombre desde ahora.
+Reflector. Perros. Cinco años más.
+El guardia de la torre no falló.
+Quedarme y cumplir mi condena
+Se fue solo. Lo trajeron de vuelta en una semana.
+Ha llegado una carta para mí.
+De {partner}: «Te espero».
+De mamá. Lloró, se notaba por la tinta.
+De un viejo amigo. Nadie más escribió.
+{child} llamó: «¡Vas a ser abuel[o|a]!»
+Llorar de alegría
+Una manita me agarró el dedo.
+Refunfuñar por hacerme mayor
+En secreto, estaba feliz.
+La jubilación es larga. ¿Con qué la lleno?
+Un huerto
+Tomates, albaricoques y silencio.
+Escribir mis memorias
+Este diario ayudó mucho.
+Ajedrez en el parque
+Pierdo contra el mismo viejo todos los días.
+Es hora de hacer testamento.
+Todo para la familia
+Justo y sencillo.
+La mitad para beneficencia
+Una nueva ala de una escuela llevará mi nombre.
+Gastarlo todo antes de irme
+Crucero, champán, un descapotable rojo.
+Encontré una foto antigua en un cajón.
+Guardarla en el bolsillo
+Ahora viaja conmigo.
+Llamar a alguien de la foto
+Hablamos tres horas como si nada hubiera cambiado.
+Ese número ahora es de otra persona.
+Me resbalé en la escalera.
+Solo un moratón. Suerte.
+Cadera rota. Meses en cama.
+Una notificación del servicio militar: me toca el servicio obligatorio.
+Hacer mi año
+Un año de botas, arena y amigos para toda la vida. Volví siendo otro.
+Un accidente en las maniobras. Volví a casa cojeando.
+Pedir una prórroga por estudios

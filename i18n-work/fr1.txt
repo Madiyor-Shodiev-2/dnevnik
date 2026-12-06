@@ -1,0 +1,230 @@
+Quelqu'un au travail me drague ouvertement. {partner} est absent[e|] pour une semaine.
+Céder
+Personne n'a rien su. Mais moi, je sais.
+{partner} a trouvé les messages. Divorce.
+Rester fidèle
+Je suis rentré[|e] et j'ai appelé {partner}.
+{partner} et moi, on ne se parle presque plus.
+Thérapie de couple
+C'est dur, mais on réessaie.
+La thérapie a montré que c'était fini.
+Un voyage à deux
+La mer nous a rappelé pourquoi.
+Demander le divorce
+Avocats, papiers, silence.
+{partner} est malade depuis longtemps.
+Rester au chevet chaque jour
+{partner} est mort[e|] en me tenant la main.
+Une voiture d'occasion est à vendre près de chez moi.
+L'acheter
+La liberté sur quatre roues.
+Continuer à pied
+Bon pour les jambes.
+Route de nuit, pluie, je suis fatigué[|e].
+M'arrêter et dormir
+Rentré[|e] au matin, vivant[|e].
+Continuer
+Arrivé[|e] à la maison. De la chance.
+Un accident. Côtes cassées, voiture en miettes.
+La dernière chose que j'ai vue, c'était des phares.
+Boire une bouteille « pour me réchauffer » et conduire
+La police m'a arrêté[|e]. Permis retiré, procès.
+Je n'ai pas vu l'arbre.
+Un appartement que j'adore est à vendre.
+L'acheter
+Mes propres murs. Une armoire pour toutes mes affaires.
+Continuer à louer
+L'argent reste à la banque.
+Un ticket de loterie coûte $5.
+En acheter un
+Rien. Comme d'habitude.
+$1,000 ! Dîner pour tout le monde.
+JACKPOT. Deux millions de dollars.
+De l'argent jeté
+J'ai gardé mes $5.
+Un vol pas cher pour l'étranger.
+Faire mon sac et partir
+Montagnes, mer, nouvelle cuisine. Je suis revenu[|e] un peu changé[|e].
+J'ai essayé de gravir une montagne seul[|e].
+Rester à la maison
+Peut-être l'an prochain.
+Une salle de sport a ouvert à côté de chez moi.
+M'entraîner trois fois par semaine
+Plus fort[|e]. Meilleur[|e]. Fatigué[|e].
+Prendre un abonnement et ne jamais y aller
+Un classique.
+Le médecin regarde mes examens très, très longtemps.
+Un traitement cher à l'étranger
+Ça a marché. J'ai retrouvé ma vie.
+Trop tard.
+Traitement classique
+Des mois de traitement. Je m'en suis sorti[|e].
+Le traitement n'a pas aidé.
+L'ignorer
+Ça s'est aggravé.
+Mauvaise semaine. Une bouteille sur l'étagère du magasin.
+L'acheter et boire seul[|e]
+Ça a aidé. Pour une nuit. Puis c'est devenu une habitude.
+Juste une soirée, rien de plus.
+Plutôt appeler un ami
+On a parlé deux heures. Ça a aidé davantage.
+Aller me promener
+Air frais, tête claire.
+Un vieil ami veut m'emprunter $2,000.
+Prêter
+Remboursé en un an, avec une bonne bouteille de vin.
+Je n'ai jamais revu cet argent, ni cet ami.
+Refuser
+L'amitié s'est refroidie.
+La guerre a éclaté. Un ordre de mobilisation est dans ma boîte aux lettres.
+Partir servir
+Deux ans en enfer. Je suis rentré[|e].
+Je ne suis pas rentré[|e].
+Fuir le pays
+Un nouveau pays, une nouvelle langue, pas de retour.
+Me cacher
+Ils ne m'ont jamais trouvé[|e].
+Ils m'ont trouvé[|e]. Procès pour insoumission.
+La police m'arrête dans la rue : « Videz vos poches. »
+Obéir
+Ils n'ont rien trouvé et m'ont laissé[|e] partir.
+Ils ont trouvé ce que je portais. Menottes.
+Courir
+Je me suis échappé[|e] par les cours.
+Rattrapé[|e] et accusé[|e] de rébellion.
+Proposer un pot-de-vin
+L'agent l'a pris et est reparti.
+Mauvais agent. Tentative de corruption.
+Tard le soir, un homme avec une montre chère dans une ruelle vide.
+Le menacer avec le couteau
+Il m'a tout donné et s'est enfui.
+Il s'est défendu. J'ai fui en saignant.
+Une voiture de patrouille a tourné au coin.
+Lui faire les poches en douce
+Propre. Il n'a rien remarqué.
+Il m'a attrapé[|e] par le poignet et a crié pour appeler la police.
+Passer mon chemin
+Pas ma nuit, pas ma vie.
+Un type vend un pistolet, sans poser de questions.
+L'acheter ($800)
+Lourd. Il faut une grande poche ou un sac.
+Non
+Certaines portes doivent rester fermées.
+On me propose de vendre quelques sachets en douce. Bon argent.
+Prendre les sachets
+Un sachet a atterri dans ma poche. Les clients appelaient chaque nuit.
+Essayer moi-même
+Le monde est devenu lumineux. Puis gris. Puis il m'en fallait plus.
+Mon cœur a failli s'arrêter. Plus jamais.
+Refuser
+J'ai bloqué leur numéro.
+Il me faut une autre dose. Tout le reste s'efface.
+Aller en cure
+Clean. Un jour à la fois.
+Je me suis enfui[|e] au bout d'une semaine.
+Encore une dose
+Ça a suffi. Pour l'instant.
+Trop.
+La bande prépare le braquage d'une bijouterie.
+J'en suis
+Travail propre. Ma part : $80,000.
+Alarme. Sirènes. Menottes.
+Le vigile était armé.
+Je passe mon tour
+Deux se sont fait prendre. J'ai eu de la chance.
+Un homme en costume cher dit que le boss veut me voir.
+Accepter et grimper les échelons
+Des années plus tard, maintenant, on m'appelle « boss ».
+Refuser poliment
+Il a souri et il est parti. Moi, j'ai quitté la ville.
+Les boss n'aiment pas le mot « non ».
+Une famille rivale veut mon territoire.
+Frapper en premier
+La ville est à moi.
+Ils ont été plus rapides.
+Négocier
+On s'est partagé la ville. La paix, pour l'instant.
+Aller à la police et témoigner
+Protection des témoins. Nouveau nom, nouvelle ville.
+Premier jour en cellule. Un grand type est assis sur ma couchette.
+Lui dire de se lever
+Il m'a longuement regardé[|e], puis il s'est levé. Respect.
+Je me suis réveillé[|e] à l'infirmerie.
+Dormir par terre
+Sol froid, nuit calme.
+Un gang propose sa protection. En échange : des « services ».
+Les rejoindre
+Personne ne me touche maintenant. Mais je leur dois.
+Rester seul[|e]
+Chaque jour est une petite guerre.
+À l'atelier, je pourrais aiguiser un bout de métal.
+Fabriquer une lame et la cacher dans la poche de l'uniforme
+Elle tient dans une petite poche. Je me sens plus en sécurité.
+Ne pas prendre de risque
+Un dossier propre aide pour la conditionnelle.
+Une bagarre éclate dans la cour. Quelqu'un fonce sur moi.
+Utiliser la lame
+Il a reculé. Les gardiens m'ont ajouté deux ans.
+Il en avait une aussi.
+Se battre à mains nues
+Gagné. Amoché[|e] mais respecté[|e].
+J'ai perdu, et salement.
+Appeler les gardiens
+En sécurité aujourd'hui. « Balance » pour toujours.
+La bibliothèque de la prison propose un cours par correspondance.
+Étudier le droit
+Je connais mon dossier mieux que mon avocat.
+Écrire mon histoire
+Cent pages de vérité.
+Plutôt soulever de la fonte
+Plus fort[|e] chaque mois.
+Audience de libération conditionnelle.
+Montrer des regrets sincères
+Libéré[|e] plus tôt !
+Refusée.
+Leur dire ce que je pense vraiment
+Le juge n'a rien ajouté et a souri. Refusée.
+Mon codétenu a trouvé un point faible dans le mur.
+M'évader cette nuit
+Libre. En fuite. Avec un nouveau nom désormais.
+Projecteur. Chiens. Cinq ans de plus.
+Le gardien sur la tour n'a pas raté.
+Rester et purger ma peine
+Il est parti seul. On l'a ramené en une semaine.
+Une lettre est arrivée pour moi.
+De {partner} : « Je t'attends. »
+De maman. Elle a pleuré, ça se voyait à l'encre.
+D'un vieil ami. Personne d'autre n'a écrit.
+{child} a appelé : « Tu vas être [grand-père|grand-mère] ! »
+Pleurer de joie
+Une toute petite main a serré mon doigt.
+Râler parce que je vieillis
+En secret, j'étais heureu[x|se].
+La retraite est longue. Avec quoi la remplir ?
+Un jardin
+Des tomates, des abricots et le calme.
+Écrire mes mémoires
+Ce journal m'a beaucoup aidé[|e].
+Les échecs au parc
+Je perds contre le même vieux monsieur chaque jour.
+Il est temps de rédiger un testament.
+Tout à la famille
+Juste et simple.
+La moitié aux œuvres caritatives
+Une nouvelle aile d'école portera mon nom.
+Tout dépenser avant de partir
+Croisière, champagne, un cabriolet rouge.
+J'ai trouvé une vieille photo dans un tiroir.
+La garder dans ma poche
+Maintenant, elle voyage avec moi.
+Appeler quelqu'un sur la photo
+On a parlé trois heures comme si rien n'avait changé.
+Le numéro appartient à quelqu'un d'autre maintenant.
+J'ai glissé dans l'escalier.
+Juste un bleu. De la chance.
+Fracture de la hanche. Des mois au lit.
+Un avis du bureau militaire : c'est l'heure du service obligatoire.
+Faire mon année
+Un an de rangers, de sable et d'amis pour la vie. Je suis revenu un autre homme.
+Un accident sur le terrain d'entraînement. Je suis rentré en boitant.
+Obtenir un sursis d'étudiant

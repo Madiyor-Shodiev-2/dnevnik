@@ -1,0 +1,230 @@
+Alguém do trabalho está claramente flertando comigo. {partner} está viajando por uma semana.
+Ceder
+Ninguém descobriu. Mas eu sei.
+{partner} achou as mensagens. Divórcio.
+Ser fiel
+Fui para casa e liguei para {partner}.
+{partner} e eu quase não conversamos mais.
+Terapia de casal
+É difícil, mas estamos tentando de novo.
+A terapia mostrou que tinha acabado.
+Uma viagem juntos
+O mar nos lembrou o porquê.
+Pedir o divórcio
+Advogados, papéis, silêncio.
+{partner} está doente há muito tempo.
+Ficar ao lado da cama todos os dias
+{partner} morreu segurando a minha mão.
+Tem um carro usado à venda aqui perto.
+Comprar
+Liberdade sobre quatro rodas.
+Continuar a pé
+Bom para as pernas.
+Estrada à noite, chuva, estou cansad[o|a].
+Encostar e dormir
+Cheguei em casa de manhã, viv[o|a].
+Seguir em frente
+Cheguei em casa. Sorte.
+Uma batida. Costelas quebradas, carro destruído.
+A última coisa que vi foram faróis.
+Tomar uma garrafa "para esquentar" e dirigir
+A polícia me parou. Perdi a carteira e fui processad[o|a].
+Não vi a árvore.
+Um apartamento que eu amo está à venda.
+Comprar
+Minhas próprias paredes. Um guarda-roupa para todas as minhas coisas.
+Continuar no aluguel
+O dinheiro fica no banco.
+Um bilhete de loteria custa $5.
+Comprar um
+Nada. Como sempre.
+$1,000! Jantar para todo mundo.
+PRÊMIO MÁXIMO. Dois milhões de dólares.
+Desperdício de dinheiro
+Fiquei com meus $5.
+Uma passagem barata para o exterior.
+Fazer a mochila e ir
+Montanhas, mar, comida nova. Voltei um pouco diferente.
+Tentei escalar uma montanha sozinh[o|a].
+Ficar em casa
+Quem sabe no ano que vem.
+Abriu uma academia do lado de casa.
+Treinar três vezes por semana
+Mais forte. Melhor. Cansad[o|a].
+Pagar a mensalidade e nunca ir
+Um clássico.
+O médico olha meus exames por muito, muito tempo.
+Tratamento caro no exterior
+Funcionou. Ganhei minha vida de volta.
+Tarde demais.
+Tratamento comum
+Meses de tratamento. Consegui.
+O tratamento não ajudou.
+Ignorar
+Piorou.
+Semana ruim. Tem uma garrafa na prateleira da loja.
+Comprar e beber sozinh[o|a]
+Ajudou. Por uma noite. Depois virou hábito.
+Só uma noite, nada mais.
+Ligar para um amigo
+Conversamos duas horas. Ajudou mais.
+Dar uma volta
+Ar fresco, cabeça leve.
+Um velho amigo pede $2,000 emprestados.
+Emprestar
+Me pagou em um ano, com uma garrafa de vinho bom.
+Nunca mais vi aquele dinheiro, nem aquele amigo.
+Recusar
+A amizade esfriou.
+Começou uma guerra. Tem uma convocação na minha caixa de correio.
+Ir servir
+Dois anos no inferno. Voltei para casa.
+Não voltei para casa.
+Fugir do país
+Um país novo, uma língua nova, sem volta.
+Me esconder
+Nunca me acharam.
+Me acharam. Processo por deserção.
+A polícia me para na rua: "Esvazie os bolsos."
+Obedecer
+Não acharam nada e me liberaram.
+Acharam o que eu carregava. Algemas.
+Correr
+Fugi pelos becos.
+Peg[o|a] e acusad[o|a] de resistir à prisão.
+Oferecer propina
+O policial pegou e foi embora.
+Policial errado. Tentativa de suborno.
+Tarde da noite, um homem com um relógio caro num beco vazio.
+Ameaçá-lo com a faca
+Ele me deu tudo e correu.
+Ele reagiu. Fugi sangrando.
+Uma viatura dobrou a esquina.
+Bater a carteira dele em silêncio
+Liso. Ele nem percebeu.
+Ele agarrou meu pulso e gritou pela polícia.
+Passar direto
+Não é minha noite, não é minha vida.
+Um cara oferece uma pistola, sem perguntas.
+Comprar ($800)
+Pesada. Precisa de um bolso grande ou uma bolsa.
+Não
+Algumas portas é melhor deixar fechadas.
+Me oferecem vender uns saquinhos por fora. Dinheiro bom.
+Pegar os saquinhos
+Um saquinho foi parar no meu bolso. Clientes ligavam toda noite.
+Experimentar eu mesm[o|a]
+O mundo ficou brilhante. Depois cinza. Depois eu precisava de mais.
+Meu coração quase parou. Nunca mais.
+Recusar
+Bloqueei o número deles.
+Preciso de outra dose. Todo o resto desaparece.
+Ir para a reabilitação
+Limp[o|a]. Um dia de cada vez.
+Fugi depois de uma semana.
+Mais uma dose
+Foi suficiente. Por enquanto.
+Demais.
+A turma está planejando assaltar uma joalheria.
+Tô dentro
+Serviço limpo. Minha parte: $80,000.
+Alarme. Sirenes. Algemas.
+O segurança estava armado.
+Desta vez passo
+Dois deles foram pegos. Tive sorte.
+Um homem de terno caro diz que o chefe quer me conhecer.
+Aceitar e subir na hierarquia
+Anos depois, agora me chamam de "chefe".
+Recusar com educação
+Ele sorriu e foi embora. Eu fui embora da cidade.
+Chefes não gostam da palavra "não".
+Uma família rival quer o meu território.
+Atacar primeiro
+A cidade é minha.
+Eles foram mais rápidos.
+Negociar
+Dividimos a cidade. Paz, por enquanto.
+Ir à polícia e testemunhar
+Proteção a testemunhas. Nome novo, cidade nova.
+Primeiro dia na cela. Um homem enorme está sentado no meu beliche.
+Mandar ele sair
+Ele me olhou por muito tempo e saiu. Respeito.
+Acordei na enfermaria.
+Dormir no chão
+Chão frio, noite tranquila.
+Uma gangue oferece proteção. Em troca: "favores".
+Entrar para a gangue
+Ninguém mexe comigo agora. Mas devo a eles.
+Ficar sozinh[o|a]
+Cada dia é uma pequena guerra.
+Na oficina eu poderia afiar um pedaço de metal.
+Fazer um estilete e esconder no bolso do uniforme
+Cabe num bolso pequeno. Me sinto mais segur[o|a].
+Não arriscar
+Ficha limpa ajuda na condicional.
+Começa uma briga no pátio. Alguém vem para cima de mim.
+Usar o estilete
+Ele recuou. Os guardas acrescentaram dois anos.
+Ele também tinha um.
+Brigar no soco
+Ganhei. Machucad[o|a], mas respeitad[o|a].
+Perdi feio.
+Chamar os guardas
+Segur[o|a] hoje. "Dedo-duro" para sempre.
+A biblioteca da prisão tem um curso a distância.
+Estudar Direito
+Conheço meu caso melhor que meu advogado.
+Escrever minha história
+Cem páginas de verdade.
+Malhar em vez disso
+Mais forte a cada mês.
+Audiência de condicional.
+Mostrar arrependimento sincero
+Solt[o|a] antes do prazo!
+Negado.
+Dizer o que eu realmente penso
+O juiz não disse nada e sorriu. Negado.
+Meu colega de cela achou um ponto fraco na parede.
+Fugir esta noite
+Livre. Fugindo. Com um nome novo daqui em diante.
+Holofote. Cães. Mais cinco anos.
+O guarda da torre não errou.
+Ficar e cumprir a pena
+Ele foi sozinho. Trouxeram ele de volta em uma semana.
+Chegou uma carta para mim.
+De {partner}: "Estou te esperando."
+Da mamãe. Ela chorou, dava para ver pela tinta.
+De um velho amigo. Ninguém mais escreveu.
+{child} ligou: "Você vai ser [avô|avó]!"
+Chorar de alegria
+Uma mãozinha segurou meu dedo.
+Resmungar que estou ficando velh[o|a]
+No fundo, fiquei feliz.
+A aposentadoria é longa. Com o que eu preencho?
+Uma horta
+Tomates, damascos e silêncio.
+Escrever memórias
+Este diário ajudou muito.
+Xadrez na praça
+Perco para o mesmo velhinho todo dia.
+Hora de fazer um testamento.
+Tudo para a família
+Justo e simples.
+Metade para a caridade
+Uma nova ala de escola vai levar o meu nome.
+Gastar tudo antes de partir
+Cruzeiro, champanhe, um conversível vermelho.
+Achei uma foto antiga numa gaveta.
+Guardar no bolso
+Agora ela viaja comigo.
+Ligar para alguém da foto
+Conversamos três horas como se nada tivesse mudado.
+O número agora é de outra pessoa.
+Escorreguei na escada.
+Só um roxo. Sorte.
+Quadril quebrado. Meses de cama.
+Uma notificação do alistamento militar: hora do serviço obrigatório.
+Servir o meu ano
+Um ano de coturno, areia e amigos para a vida toda. Voltei outra pessoa.
+Um acidente no campo de treinamento. Voltei para casa mancando.
+Pedir adiamento por ser estudante

@@ -1,0 +1,230 @@
+Alle warten auf mein erstes Wort.
+„Mama“
+Mama hat vor Glück geweint.
+„Papa“
+Papa hat es der ganzen Straße erzählt.
+„Nein!“
+Ein starker Charakter, sagten sie.
+Mama hat meine ersten richtigen Kleider mit Taschen mitgebracht!
+Die Taschen mit Steinen füllen
+Shorts an, T-Shirt an, Taschen schwer. Glücklich.
+Meinen Teddy darin verstecken
+Der Teddy passte nicht rein, also trug ich ihn in der Hand.
+Ein Junge im Kindergarten hat mir mein Spielzeug weggenommen.
+Ihn hauen
+Ich habe gewonnen. Die Erzieherin hat meine Eltern angerufen.
+Er war größer. Ich kam mit einem blauen Fleck nach Hause.
+Es der Erzieherin sagen
+Spielzeug zurück, dazu der Spitzname „Petze“.
+Es gut sein lassen
+Ich habe sowieso ein besseres Spielzeug gefunden.
+Erster Schultag. Neuer Ranzen, neue Jeans, lauter Fremde.
+Vorne sitzen
+Die Lehrerin hat mich sofort bemerkt.
+Hinten sitzen
+Zwei Freunde gefunden, die auch nicht gern früh aufstehen.
+Morgen ist eine große Klassenarbeit.
+Den ganzen Abend lernen
+Eine Eins. Mama hat sie eingerahmt.
+Gelernt und trotzdem durchgefallen. Das Leben ist unfair.
+Beim Freund abschreiben
+Niemand hat es gemerkt.
+Erwischt. Die Eltern mussten in die Schule.
+Lieber draußen spielen
+Schlechte Note, toller Tag.
+Ich habe auf der Straße eine Geldbörse gefunden. Darin sind Geld und ein Ausweis.
+Sie dem Besitzer zurückgeben
+Der Besitzer hat mich umarmt und mir einen Finderlohn gegeben.
+Der Besitzer hat sie nur genommen und ist gegangen. Trotzdem fühle ich mich sauber.
+Das Geld behalten
+$200 reicher, und innerlich ein bisschen schwerer.
+Ein streunender Welpe ist mir nach Hause gefolgt.
+Die Eltern anflehen, ihn zu behalten
+Sie haben Ja gesagt. Er heißt Bars.
+Sie haben Nein gesagt. Ich habe die ganze Nacht geweint.
+Ihm Futter geben und ihn laufen lassen
+Er hat mit dem Schwanz gewedelt und ist weggerannt.
+Meine Eltern wollen, dass ich eine AG nach der Schule wähle.
+Fußball
+Ich laufe schneller als alle in der Klasse.
+Musikschule
+Jeden Tag Tonleitern. Die Finger tun weh, aber es klingt schön.
+Malen
+Mein Bild hängt im Schulflur.
+Schach und Robotik
+Ich habe einen Roboter gebaut, der fast laufen kann.
+Nichts, ich mag die Straße
+Die Straße hat ihre eigenen Lektionen.
+Meine Eltern schreien schon wieder in der Küche.
+Kopfhörer aufsetzen
+Ich habe gelernt, in meiner eigenen Welt zu verschwinden.
+Reingehen und sie bitten aufzuhören
+Sie wurden still und haben mich umarmt.
+Papa hat die Tür zugeknallt und war eine Woche weg.
+Der Ladenbesitzer dreht sich um. Die Schokolade liegt direkt da.
+In die Tasche stecken
+Die süßeste Schokolade meines Lebens.
+Am Ohr erwischt. Mama hat bezahlt und sich geschämt.
+Mit meinem Ersparten bezahlen
+Ehrliche Schokolade schmeckt auch.
+Alle in der Klasse haben ein Handy, nur ich nicht.
+Die Eltern um eins bitten
+Ein Handy zum Geburtstag! Jetzt wohnt es in meiner Tasche.
+„Das können wir uns nicht leisten.“ Ich habe es verstanden.
+Mit Nebenjobs sparen
+Ein Jahr Autos waschen, und es gehört mir.
+Hinter der Schule bieten mir die Älteren eine Zigarette an.
+Nehmen
+Ich musste husten, aber jetzt gehöre ich dazu. Eine Schachtel landete in meiner Tasche.
+Ablehnen
+Sie haben gelacht. Mir war es egal.
+Einen Monat lang nannten sie mich Baby.
+Der Morgenhusten wird schlimmer.
+Endgültig aufhören
+Ein harter Monat. Dann konnte ich wieder atmen.
+Drei Tage durchgehalten.
+Noch eine Schachtel
+Morgen. Ganz sicher morgen.
+Ich kann nicht aufhören, jemanden aus meiner Klasse anzuschauen.
+Einen Liebesbrief schreiben
+Die Antwort: „Ich auch.“ Nach der Schule hielten wir Händchen.
+Der Brief wurde vor der ganzen Klasse vorgelesen.
+Es geheim halten
+Manche Lieben leben nur im Tagebuch.
+Party in der Wohnung eines Freundes. Die Eltern sind weg. Es gibt Alkohol.
+Mit allen trinken
+Beste Nacht aller Zeiten. Schlimmster Morgen aller Zeiten.
+Ich bin auf der Polizeiwache aufgewacht.
+Tanzen, aber ohne Alkohol
+Ich erinnere mich an alles, und das ist großartig.
+Zu Hause bleiben
+Ein Buch gelesen. Am Montag alle Geschichten verpasst.
+Ein paar ältere Typen aus dem Viertel sagen, man kann schnell Geld machen. Ich muss nur ein Paket tragen.
+Es tragen
+Leichte $500. Sie gaben mir ein Messer, „nur für alle Fälle“.
+Die Polizei hat mich unterwegs angehalten. Drinnen waren Drogen.
+Nein sagen und gehen
+Danach sahen sie mich anders an.
+Abschlussprüfungen, dann die große: {exam}. Danach Uni, Arbeit oder Armee?
+Mich an der Uni bewerben
+Angenommen! Jetzt bin ich [Student|Studentin].
+Nicht genug Punkte. Vielleicht nächstes Jahr.
+Sofort arbeiten gehen
+Ein Job auf dem Bau. Mein eigenes Geld.
+Zur Armee gehen
+Haarschnitt, Uniform, Disziplin.
+Alles hinschmeißen und frei leben
+Kein Abschluss, kein Plan, keine Reue. Vorerst.
+Uni. Was studiere ich?
+Medizin
+Sechs Jahre Anatomie und kein Schlaf. Diplom in der Hand.
+Jura
+Jetzt kann ich mit jedem streiten. Diplom in der Hand.
+Informatik
+Kaffee, Code und ein Laptop, der nie zugeht.
+Lehramt
+Praktikum an einer Schule. Die Kinder mochten mich.
+Physik
+Ich habe gemerkt, dass ich Fragen mehr mag als Antworten.
+Feiern und abbrechen
+Nach dem vierten Semester exmatrikuliert. Aber tolle Erinnerungen.
+Es ist Zeit, bei meinen Eltern auszuziehen.
+Ein kleines Zimmer mieten
+Meine Schlüssel. Meine Regeln. Mein dreckiges Geschirr.
+Noch ein bisschen bleiben
+Mamas Essen ist es wert.
+Die Einheit wird auf eine gefährliche Mission geschickt.
+Mich freiwillig für die Front melden
+Ich kam mit einem Orden auf der Brust zurück.
+Granatsplitter. Monate im Lazarett.
+Ich bin nicht zurückgekommen.
+In der Kaserne bleiben
+Papierkram und Wache. Sicher.
+Die Armee verlassen
+Wieder Zivilleben.
+Jemand hat mein Talent gesehen und mir eine Chance angeboten.
+Bei einem Plattenlabel unterschreiben
+Mein erster Song läuft im Radio.
+Meine Bilder ausstellen
+Zwei Bilder am ersten Abend verkauft.
+Zum Probetraining bei einem Profiteam
+Unterschrieben! [Profisportler|Profisportlerin].
+Nicht gut genug. Noch nicht.
+Zum Schauspiel-Casting gehen
+Eine kleine Rolle in einer Serie!
+„Der Nächste!“
+Einen Roman schreiben
+Ein kleiner Verlag hat Ja gesagt.
+Jetzt nicht
+Vielleicht in einem anderen Leben.
+Bei der Arbeit gibt es eine Chance auf Beförderung.
+Monatelang Überstunden machen
+Befördert! Neues Büro, neues Gehalt.
+Der Neffe vom Chef hat sie bekommen.
+Dem Chef schmeicheln
+Hat geklappt. Ich fühle mich etwas schmutzig.
+Der Chef hat mich sofort durchschaut.
+Mir die Mühe sparen
+Das Leben ist nicht nur Arbeit.
+Ich habe Ersparnisse und eine Idee für ein eigenes Geschäft.
+Alles riskieren
+Das Geschäft ist durchgestartet!
+Nach einem Jahr pleite. Zurück auf null.
+Den sicheren Job behalten
+Gut schlafen, klein träumen.
+Man schlägt mir vor, für den Stadtrat zu kandidieren.
+Einen ehrlichen Wahlkampf führen
+Gewählt! Jetzt bin ich [Politiker|Politikerin].
+Mit 300 Stimmen verloren.
+Stimmen kaufen
+Gewählt. Der Preis war hoch.
+Ein Journalist hat es herausgefunden. Skandal und Gericht.
+Nein, Politik ist schmutzig
+Ich habe mich rausgehalten.
+Die Partei will, dass ich für das Präsidentenamt kandidiere.
+Kandidieren
+Ich habe gewonnen. Das ganze Land schaut zu.
+Verloren. Zurück in den Stadtrat.
+Ablehnen
+Manche Macht ist zu schwer.
+Im Café begegne ich immer wieder denselben Augen.
+Hallo sagen
+Wir haben bis zum Schluss geredet. Darf ich vorstellen: {partner}.
+Ein höfliches Lächeln, mehr nicht.
+Blumen schicken
+Hat geklappt. Darf ich vorstellen: {partner}.
+Die Blumen kamen zurück, mit einem Zettel: „Vergeben.“
+Lieber in einer Dating-App wischen
+Ein Match! Darf ich vorstellen: {partner}.
+Vierzig Matches, null Gespräche.
+Vorerst allein bleiben
+Freiheit hat ihren eigenen Geschmack.
+Ein langer Abend mit {partner}. Kerzen. Niemand will gehen.
+Über Nacht bleiben (mit Verhütung)
+Der Rest der Nacht bleibt unter uns.
+Über Nacht bleiben
+Der Rest der Nacht bleibt unter uns.
+Zwei Monate später: zwei Striche auf dem Test. Wir bekommen ein Baby.
+Es langsam angehen
+Stattdessen haben wir bis zum Sonnenaufgang geredet.
+Ich gehe an einer Apotheke vorbei.
+Kondome kaufen
+Verantwortungsvoll.
+Vitamine kaufen
+Gesundheit zuerst.
+Vorbeigehen
+Heute brauche ich nichts.
+{partner} und ich sind schon lange zusammen. Ist es Zeit?
+Einen Antrag machen
+Ja! Die Hochzeit hatte zweihundert Gäste und eine Torte.
+„Ich bin noch nicht so weit.“ Das tat weh.
+Noch nicht
+Es ist gut so, wie es ist.
+Schluss machen
+Wir haben geweint und sind getrennte Wege gegangen.
+{partner} fragt: „Willst du ein Kind?“
+Ja
+Ein Kind wurde geboren. Wir nannten es {child}.
+Dieses Jahr hat es nicht geklappt. Wir hoffen weiter.
+Jetzt nicht
+Wir haben Zeit.

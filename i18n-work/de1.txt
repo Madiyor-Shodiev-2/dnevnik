@@ -1,0 +1,230 @@
+Jemand bei der Arbeit flirtet ganz offen mit mir. {partner} ist eine Woche weg.
+Nachgeben
+Niemand hat es erfahren. Aber ich weiß es.
+{partner} hat die Nachrichten gefunden. Scheidung.
+Treu bleiben
+Ich bin nach Hause gegangen und habe {partner} angerufen.
+{partner} und ich reden kaum noch miteinander.
+Paartherapie
+Es ist schwer, aber wir versuchen es noch einmal.
+Die Therapie hat gezeigt, dass es vorbei ist.
+Eine gemeinsame Reise
+Das Meer hat uns erinnert, warum.
+Die Scheidung einreichen
+Anwälte, Papiere, Schweigen.
+{partner} ist schon lange krank.
+Jeden Tag am Bett sitzen
+{partner} ist gestorben und hat dabei meine Hand gehalten.
+In der Nähe wird ein Gebrauchtwagen verkauft.
+Kaufen
+Freiheit auf vier Rädern.
+Weiter zu Fuß gehen
+Gut für die Beine.
+Nachts auf der Straße, Regen, ich bin müde.
+Anhalten und schlafen
+Morgens zu Hause angekommen, lebend.
+Weiterfahren
+Zu Hause angekommen. Glück gehabt.
+Ein Unfall. Rippen gebrochen, Auto kaputt.
+Das Letzte, was ich sah, waren Scheinwerfer.
+Eine Flasche „zum Aufwärmen“ trinken und fahren
+Die Polizei hat mich angehalten. Führerschein weg, Gerichtsverfahren.
+Ich habe den Baum nicht gesehen.
+Eine Wohnung, die ich liebe, steht zum Verkauf.
+Kaufen
+Meine eigenen vier Wände. Ein Schrank für all meine Sachen.
+Weiter mieten
+Das Geld bleibt auf der Bank.
+Ein Lottoschein kostet $5.
+Einen kaufen
+Nichts. Wie immer.
+$1,000! Abendessen für alle.
+JACKPOT. Zwei Millionen Dollar.
+Geldverschwendung
+Ich habe meine $5 behalten.
+Ein billiger Flug ins Ausland.
+Rucksack packen und los
+Berge, Meer, neues Essen. Ich kam ein bisschen anders zurück.
+Ich habe versucht, allein einen Berg zu besteigen.
+Zu Hause bleiben
+Vielleicht nächstes Jahr.
+Neben meinem Haus hat ein Fitnessstudio aufgemacht.
+Dreimal pro Woche trainieren
+Stärker. Besser. Müde.
+Mitgliedschaft kaufen und nie hingehen
+Ein Klassiker.
+Der Arzt schaut sehr, sehr lange auf meine Aufnahmen.
+Teure Behandlung im Ausland
+Es hat funktioniert. Ich habe mein Leben zurück.
+Zu spät.
+Normale Behandlung
+Monate der Behandlung. Ich habe es geschafft.
+Die Behandlung hat nicht geholfen.
+Ignorieren
+Es wurde schlimmer.
+Schlechte Woche. Im Laden steht eine Flasche im Regal.
+Kaufen und allein trinken
+Es hat geholfen. Für eine Nacht. Dann wurde es zur Gewohnheit.
+Nur ein Abend, mehr nicht.
+Lieber einen Freund anrufen
+Wir haben zwei Stunden geredet. Das hat mehr geholfen.
+Spazieren gehen
+Frische Luft, klarer Kopf.
+Ein alter Freund will sich $2,000 leihen.
+Leihen
+Nach einem Jahr zurückgezahlt, mit einer Flasche gutem Wein.
+Das Geld und den Freund habe ich nie wiedergesehen.
+Ablehnen
+Die Freundschaft ist abgekühlt.
+Krieg ist ausgebrochen. Ein Einberufungsbescheid liegt im Briefkasten.
+Hingehen und dienen
+Zwei Jahre Hölle. Ich bin nach Hause gekommen.
+Ich bin nicht nach Hause gekommen.
+Aus dem Land fliehen
+Ein neues Land, eine neue Sprache, kein Zurück.
+Mich verstecken
+Sie haben mich nie gefunden.
+Sie haben mich gefunden. Gericht wegen Wehrdienstentziehung.
+Die Polizei hält mich auf der Straße an: „Taschen leeren.“
+Gehorchen
+Sie fanden nichts und ließen mich gehen.
+Sie fanden, was ich bei mir hatte. Handschellen.
+Wegrennen
+Durch die Hinterhöfe entkommen.
+Erwischt und wegen Widerstands angeklagt.
+Bestechungsgeld anbieten
+Der Beamte nahm es und ging weiter.
+Falscher Beamter. Versuchte Bestechung.
+Spät in der Nacht, ein Mann mit teurer Uhr in einer leeren Gasse.
+Ihn mit dem Messer bedrohen
+Er gab mir alles und rannte weg.
+Er wehrte sich. Ich rannte blutend davon.
+Ein Streifenwagen bog um die Ecke.
+Ihm leise die Taschen leeren
+Sauber. Er hat nichts gemerkt.
+Er packte mein Handgelenk und rief nach der Polizei.
+Vorbeigehen
+Nicht meine Nacht, nicht mein Leben.
+Ein Typ bietet eine Pistole an, keine Fragen.
+Kaufen ($800)
+Schwer. Sie braucht eine große Tasche oder einen Beutel.
+Nein
+Manche Türen bleiben besser zu.
+Man bietet mir an, nebenbei ein paar Tütchen zu verkaufen. Gutes Geld.
+Die Tütchen nehmen
+Ein Tütchen landete in meiner Tasche. Jede Nacht riefen Kunden an.
+Selbst probieren
+Die Welt wurde hell. Dann grau. Dann brauchte ich mehr.
+Mein Herz wäre fast stehen geblieben. Nie wieder.
+Ablehnen
+Ich habe ihre Nummer blockiert.
+Ich brauche noch eine Dosis. Alles andere verblasst.
+In die Entzugsklinik gehen
+Clean. Ein Tag nach dem anderen.
+Nach einer Woche abgehauen.
+Noch eine Dosis
+Es hat gereicht. Vorerst.
+Zu viel.
+Die Crew plant einen Juwelierraub.
+Ich bin dabei
+Sauberer Job. Mein Anteil: $80,000.
+Alarm. Sirenen. Handschellen.
+Der Wachmann hatte eine Waffe.
+Diesmal passen
+Zwei wurden geschnappt. Ich hatte Glück.
+Ein Mann im teuren Anzug sagt, der Boss will mich treffen.
+Annehmen und aufsteigen
+Jahre später nennen sie mich jetzt „Boss“.
+Höflich ablehnen
+Er lächelte und ging. Ich habe die Stadt verlassen.
+Bosse mögen das Wort „Nein“ nicht.
+Eine rivalisierende Familie will mein Revier.
+Zuerst zuschlagen
+Die Stadt gehört mir.
+Sie waren schneller.
+Verhandeln
+Wir haben die Stadt aufgeteilt. Frieden, vorerst.
+Zur Polizei gehen und aussagen
+Zeugenschutz. Neuer Name, neue Stadt.
+Erster Tag in der Zelle. Ein großer Mann sitzt auf meiner Pritsche.
+Ihm sagen, er soll aufstehen
+Er sah mich lange an und stand auf. Respekt.
+Ich bin auf der Krankenstation aufgewacht.
+Auf dem Boden schlafen
+Kalter Boden, ruhige Nacht.
+Eine Gang bietet Schutz an. Im Gegenzug: „Gefallen“.
+Mitmachen
+Jetzt fasst mich keiner an. Aber ich schulde ihnen was.
+Allein bleiben
+Jeder Tag ist ein kleiner Krieg.
+In der Werkstatt könnte ich ein Stück Metall schleifen.
+Eine Klinge machen und in der Uniformtasche verstecken
+Sie passt in eine kleine Tasche. Ich fühle mich sicherer.
+Nichts riskieren
+Eine weiße Weste hilft bei der Bewährung.
+Im Hof bricht eine Schlägerei aus. Jemand kommt auf mich zu.
+Die Klinge benutzen
+Er wich zurück. Die Wärter gaben mir zwei Jahre dazu.
+Er hatte auch eine.
+Mit Fäusten kämpfen
+Gewonnen. Verbeult, aber respektiert.
+Böse verloren.
+Die Wärter rufen
+Heute sicher. Für immer „Petze“.
+Die Gefängnisbibliothek hat einen Fernkurs.
+Jura studieren
+Ich kenne meinen Fall besser als mein Anwalt.
+Meine Geschichte aufschreiben
+Hundert Seiten Wahrheit.
+Lieber Gewichte stemmen
+Jeden Monat stärker.
+Anhörung zur Bewährung.
+Aufrichtige Reue zeigen
+Vorzeitig entlassen!
+Abgelehnt.
+Ihnen sagen, was ich wirklich denke
+Der Richter sagte nichts und lächelte. Abgelehnt.
+Mein Zellengenosse hat eine schwache Stelle in der Wand gefunden.
+Heute Nacht fliehen
+Frei. Auf der Flucht. Ab jetzt mit neuem Namen.
+Suchscheinwerfer. Hunde. Fünf Jahre mehr.
+Der Wächter auf dem Turm hat nicht verfehlt.
+Bleiben und meine Strafe absitzen
+Er ging allein. Nach einer Woche brachten sie ihn zurück.
+Ein Brief ist für mich gekommen.
+Von {partner}: „Ich warte auf dich.“
+Von Mama. Sie hat geweint, das sah man an der Tinte.
+Von einem alten Freund. Sonst hat niemand geschrieben.
+{child} hat angerufen: „Du wirst [Opa|Oma]!“
+Vor Freude weinen
+Eine winzige Hand hielt meinen Finger.
+Übers Altwerden meckern
+Heimlich habe ich mich gefreut.
+Die Rente ist lang. Womit fülle ich sie?
+Ein Garten
+Tomaten, Aprikosen und Ruhe.
+Memoiren schreiben
+Dieses Tagebuch hat sehr geholfen.
+Schach im Park
+Ich verliere jeden Tag gegen denselben alten Mann.
+Zeit, ein Testament zu schreiben.
+Alles für die Familie
+Fair und einfach.
+Die Hälfte für wohltätige Zwecke
+Ein neuer Schulflügel wird meinen Namen tragen.
+Alles ausgeben, bevor ich gehe
+Kreuzfahrt, Champagner, ein rotes Cabrio.
+Ich habe ein altes Foto in einer Schublade gefunden.
+In die Tasche stecken
+Jetzt reist es mit mir.
+Jemanden auf dem Foto anrufen
+Wir haben drei Stunden geredet, als hätte sich nichts verändert.
+Die Nummer gehört jetzt jemand anderem.
+Ich bin auf der Treppe ausgerutscht.
+Nur ein blauer Fleck. Glück gehabt.
+Hüftbruch. Monate im Bett.
+Post vom Kreiswehrersatzamt: Zeit für den Pflichtdienst.
+Mein Jahr ableisten
+Ein Jahr Stiefel, Sand und Freunde fürs Leben. Ich kam als anderer Mensch zurück.
+Ein Unfall auf dem Übungsplatz. Ich kam humpelnd nach Hause.
+Als Student zurückgestellt werden

@@ -1,0 +1,230 @@
+Todos esperam a minha primeira palavra.
+"Mamãe"
+Mamãe chorou de felicidade.
+"Papai"
+Papai contou para a rua inteira.
+"Não!"
+Disseram que tenho personalidade forte.
+Mamãe trouxe minhas primeiras roupas de verdade, com bolsos!
+Encher os bolsos de pedras
+Bermuda, camiseta, bolsos pesados. Feliz.
+Esconder meu ursinho neles
+O ursinho não coube, então carreguei na mão.
+Um menino da creche pegou meu brinquedo.
+Bater nele
+Ganhei. A professora chamou meus pais.
+Ele era maior. Voltei para casa com um roxo.
+Contar para a professora
+Recuperei o brinquedo, e ganhei o apelido de "dedo-duro".
+Deixar pra lá
+De qualquer jeito, achei um brinquedo melhor.
+Primeiro dia de aula. Mochila nova, calça jeans nova, um monte de desconhecidos.
+Sentar na frente
+A professora me notou na hora.
+Sentar no fundo
+Achei dois amigos que também odeiam acordar cedo.
+Prova importante amanhã.
+Estudar a noite toda
+Nota máxima. Mamãe colocou num quadro.
+Estudei e mesmo assim fui mal. A vida é injusta.
+Colar de um amigo
+Ninguém percebeu.
+Fui peg[o|a]. Chamaram meus pais.
+Brincar lá fora
+Nota ruim, dia ótimo.
+Achei uma carteira na rua. Tem dinheiro e um documento dentro.
+Devolver ao dono
+O dono me abraçou e me deu uma recompensa.
+O dono só pegou e foi embora. Mesmo assim, me sinto limp[o|a].
+Ficar com o dinheiro
+$200 mais ric[o|a], e um pouco mais pesad[o|a] por dentro.
+Um filhote de rua me seguiu até em casa.
+Implorar aos pais para ficar com ele
+Disseram que sim. O nome dele é Bars.
+Disseram que não. Chorei a noite toda.
+Dar comida e deixar ir
+Abanou o rabo e saiu correndo.
+Meus pais querem que eu escolha uma atividade depois da escola.
+Futebol
+Corro mais rápido que todo mundo da turma.
+Escola de música
+Escalas todo dia. Os dedos doem, mas soa bonito.
+Desenho
+Meu desenho está pendurado no corredor da escola.
+Xadrez e robótica
+Construí um robô que quase anda.
+Nada, gosto da rua
+A rua ensina as suas próprias lições.
+Meus pais estão gritando na cozinha de novo.
+Colocar os fones
+Aprendi a sumir no meu próprio mundo.
+Entrar e pedir para pararem
+Ficaram em silêncio e me abraçaram.
+Papai bateu a porta e sumiu por uma semana.
+O dono da venda virou de costas. O chocolate está bem ali.
+Enfiar no bolso
+O chocolate mais doce da minha vida.
+Me pegaram pela orelha. Mamãe pagou, morrendo de vergonha.
+Pagar com minhas economias
+Chocolate honesto também é gostoso.
+Todo mundo da turma tem celular, menos eu.
+Pedir um aos pais
+Um celular de aniversário! Agora ele mora no meu bolso.
+"Não temos dinheiro para isso." Eu entendi.
+Juntar com bicos
+Um ano lavando carros, e ele é meu.
+Atrás da escola, os mais velhos me oferecem um cigarro.
+Aceitar
+Tossi, mas agora sou um deles. Um maço foi parar no meu bolso.
+Recusar
+Eles riram. Não liguei.
+Me chamaram de bebê por um mês.
+A tosse da manhã está piorando.
+Parar de vez
+Um mês difícil. Depois consegui respirar de novo.
+Aguentei três dias.
+Só mais um maço
+Amanhã. Amanhã com certeza.
+Não consigo parar de olhar para alguém da minha turma.
+Escrever uma carta de amor
+A resposta: "Eu também." Andamos de mãos dadas depois da aula.
+A carta foi lida em voz alta para a turma inteira.
+Guardar segredo
+Alguns amores vivem só num diário.
+Festa no apartamento de um amigo. Os pais viajaram. Tem bebida.
+Beber com todo mundo
+Melhor noite da vida. Pior manhã da vida.
+Acordei na delegacia.
+Dançar, mas sem álcool
+Lembro de tudo, e isso é ótimo.
+Ficar em casa
+Li um livro. Perdi todas as histórias de segunda-feira.
+Uns caras mais velhos do bairro dizem que dá para ganhar dinheiro rápido. Só preciso levar um pacote.
+Levar
+$500 fáceis. Me deram uma faca "por via das dúvidas".
+A polícia me parou no caminho. Tinha drogas dentro.
+Dizer não e ir embora
+Depois disso, passaram a me olhar diferente.
+Provas finais e depois a grande: {exam}. Depois disso, faculdade, trabalho ou exército?
+Tentar a faculdade
+Passei! Agora sou universitári[o|a].
+Pontos insuficientes. Talvez no ano que vem.
+Começar a trabalhar já
+Um emprego numa obra. Meu próprio dinheiro.
+Entrar no exército
+Cabelo raspado, farda, disciplina.
+Largar tudo e viver livre
+Sem diploma, sem plano, sem arrependimentos. Por enquanto.
+Faculdade. O que eu vou estudar?
+Medicina
+Seis anos de anatomia e nada de sono. Diploma na mão.
+Direito
+Agora discuto com qualquer um. Diploma na mão.
+Ciência da computação
+Café, código e um notebook que nunca fecha.
+Pedagogia
+Estágio numa escola. As crianças gostaram de mim.
+Física
+Descobri que gosto mais de perguntas do que de respostas.
+Festas e largar o curso
+Jubilad[o|a] no segundo ano. Mas que lembranças.
+Está na hora de sair da casa dos meus pais.
+Alugar um quartinho
+Minhas chaves. Minhas regras. Minha louça suja.
+Ficar mais um pouco
+A comida da mamãe vale a pena.
+A unidade foi enviada numa missão perigosa.
+Me oferecer para a linha de frente
+Voltei com uma medalha no peito.
+Estilhaços. Meses no hospital.
+Não voltei.
+Ficar na base
+Papelada e guarda. Seguro.
+Sair do exército
+Vida civil de novo.
+Alguém viu meu talento e me ofereceu uma chance.
+Assinar com uma gravadora
+Minha primeira música está tocando na rádio.
+Expor meus quadros
+Dois quadros vendidos na primeira noite.
+Fazer teste num time profissional
+Contratad[o|a]! Atleta profissional.
+Não sou [bom|boa] o suficiente. Ainda.
+Fazer teste como ator
+Um papel pequeno numa série!
+"Próximo!"
+Escrever um romance
+Uma pequena editora disse sim.
+Agora não
+Quem sabe em outra vida.
+Tem chance de promoção no trabalho.
+Fazer hora extra por meses
+Promovid[o|a]! Sala nova e salário novo.
+O sobrinho do chefe ficou com a vaga.
+Puxar o saco do chefe
+Funcionou. Me sinto um pouco suj[o|a].
+O chefe me sacou na hora.
+Nem tentar
+A vida não é só trabalho.
+Tenho economias e uma ideia para o meu próprio negócio.
+Arriscar tudo
+O negócio decolou!
+Falência em um ano. De volta à estaca zero.
+Ficar no emprego seguro
+Dormir bem, sonhar pequeno.
+As pessoas sugerem que eu me candidate a vereador[|a].
+Fazer uma campanha honesta
+Eleit[o|a]! Agora sou polític[o|a].
+Perdi por 300 votos.
+Comprar votos
+Eleit[o|a]. O preço foi alto.
+Um jornalista descobriu. Escândalo e processo.
+Não, política é suja
+Fiquei de fora.
+O partido quer que eu me candidate a president[e|a].
+Candidatar-me
+Ganhei. O país inteiro está olhando.
+Perdi. De volta à câmara.
+Recusar
+Certos poderes são pesados demais.
+Sempre encontro os mesmos olhos na cafeteria.
+Dizer oi
+Conversamos até fechar. Esta é a pessoa: {partner}.
+Um sorriso educado, e nada mais.
+Mandar flores
+Funcionou. Esta é a pessoa: {partner}.
+As flores voltaram com um bilhete: "Tenho alguém."
+Melhor deslizar num app de namoro
+Deu match! Esta é a pessoa: {partner}.
+Quarenta matches, zero conversas.
+Ficar sozinh[o|a] por enquanto
+A liberdade tem seu sabor.
+Uma longa noite com {partner}. Velas. Ninguém quer ir embora.
+Passar a noite (com proteção)
+O resto da noite fica entre nós.
+Passar a noite
+O resto da noite fica entre nós.
+Dois meses depois: dois risquinhos no teste. Vamos ter um bebê.
+Ir com calma
+Em vez disso, conversamos até o amanhecer.
+Passando por uma farmácia.
+Comprar camisinha
+Adulto responsável.
+Comprar vitaminas
+Saúde em primeiro lugar.
+Passar direto
+Hoje não preciso de nada.
+{partner} e eu estamos juntos há muito tempo. Será que é hora?
+Pedir em casamento
+Sim! O casamento teve duzentos convidados e um bolo.
+"Ainda não é a hora." Doeu.
+Ainda não
+Estamos bem assim.
+Terminar
+Choramos e cada um seguiu seu caminho.
+{partner} pergunta: "Você quer um filho?"
+Sim
+Nasceu um bebê. Demos o nome de {child}.
+Este ano não deu certo. Seguimos tentando.
+Agora não
+Temos tempo.

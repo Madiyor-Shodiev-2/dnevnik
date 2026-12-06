@@ -19,7 +19,7 @@ export function MenuScreen(p: { hasLife: boolean; profile: Profile; onContinue: 
         <PaperButton label={t('newLife')} onPress={p.onNew} kind={p.hasLife ? 'ghost' : 'primary'} />
         <PaperButton label={`${t('book')}  ·  ${Object.keys(p.profile.endings).length}/${TOTAL_ENDINGS}`} onPress={p.onBook} kind="ghost" />
         <PaperButton label={t('achievements')} onPress={p.onAch} kind="ghost" />
-        <PaperButton label={`${t('settings')}: EN · RU · UZ`} onPress={p.onLang} kind="ghost" />
+        <PaperButton label={t('settings')} onPress={p.onLang} kind="ghost" />
       </FadeIn>
       <Text style={st.foot}>{t('madeWith')}</Text>
     </View>
